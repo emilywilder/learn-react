@@ -3,6 +3,7 @@ import ReadingLesson from "@/components/ReadingLesson"
 
 import MoveToEvent from "./moveToEvent/App"
 import Unrelated from "./unrelated/App"
+import Calculate from "./calculate/App"
 
 export default function Home() {
     return (
@@ -27,8 +28,12 @@ const sublessons = [
         title: "Is your Effect doing several unrelated things?",
         component: Unrelated,
     },
+    {
+        id: 3,
+        title: "Are you reading some state to calculate the next state?",
+        component: Calculate,
+    },
 ]
 
-// Calculate: Are you reading some state to calculate the next state?
 // NotReacting: Do you want to read a value without “reacting” to its changes?
 // Unintended: Does some reactive value change unintentionally?
