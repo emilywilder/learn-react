@@ -84,7 +84,7 @@ export function ChatRoomRender({ roomId, title }) {
 
     return (
         <>
-            <div className="card bg-base-100 shadow-xl h-[26em] w-[20em] ">
+            <div className="card bg-base-100 shadow-xl h-[26em] w-[20em] m-4">
                 <div className="card-body">
                     <div className="card-title">{title}</div>
                     <p>Welcome to {room.name} Chat!</p>
