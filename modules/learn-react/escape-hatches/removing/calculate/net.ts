@@ -44,33 +44,72 @@ export function useConnectionStore(roomId: number): boolean {
     )
 }
 
-interface ConnectionType {
-    connect: Function
-    disconnect: Function
-    on: Function
+class FakeSocket {
+    _connect: Function | null = null
+    _disconnect: Function | null = null
+    _on: Function | null = null
+    _onMessage: Function | null = null
+
+    get connect(): Function | null {
+        return this._connect
+    }
+
+    set connect(newConnect: Function) {
+        this._connect = newConnect
+    }
+
+    get disconnect(): Function | null {
+        return this._disconnect
+    }
+
+    set disconnect(newDisconnect: Function) {
+        this._disconnect = newDisconnect
+    }
+
+    get on(): Function | null {
+        return this._on
+    }
+
+    set on(newOn: Function) {
+        this._on = newOn
+    }
+
+    get onMessage(): Function | null {
+        return this._onMessage
+    }
+
+    set onMessage(newOnMessage: Function) {
+        this._onMessage = newOnMessage
+    }
 }
 
-export function createConnection(): ConnectionType {
+const socket = new FakeSocket()
+
+export function getSocket(): FakeSocket {
+    return socket
+}
+
+export function createConnection(): FakeSocket {
     const roomId = 0
     const identifier = `${serverUrl}/rooms/${roomId}`
 
-    const connect = () => {
+    socket.connect = () => {
         addConnection(roomId)
         console.log(`connected to ${identifier}`)
     }
 
-    const disconnect = () => {
+    socket.disconnect = () => {
         removeConnection(roomId)
         console.log(`disconnected from ${identifier}`)
     }
 
-    const on = (event: string, cb: Function) => {
+    socket.on = (event: string, cb: Function) => {
         switch (event) {
             case "message": {
-                console.log(`on ${event}: ${cb}`)
+                socket.onMessage = cb
             }
         }
     }
 
-    return { connect: connect, disconnect: disconnect, on: on }
+    return socket
 }
