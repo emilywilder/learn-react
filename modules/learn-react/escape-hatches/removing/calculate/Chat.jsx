@@ -24,7 +24,7 @@ function findUserById(userId) {
     return users.find((x) => x.id === userId)
 }
 
-export function ChatRoomRender({ roomId, title, messages, setMessages }) {
+export function ChatRoomRender({ roomId, title, messages, socket }) {
     const [getReply, setGetReply] = useState(false)
 
     const maxMessageId = messages.reduce(
@@ -37,15 +37,14 @@ export function ChatRoomRender({ roomId, title, messages, setMessages }) {
     const msgIds = roomMessages.map((msg) => msg.id)
 
     function addChatMessage(userId, message) {
-        setMessages([
-            ...messages,
-            {
+        if (socket.onMessage) {
+            socket.onMessage({
                 id: maxMessageId + 1,
                 userId: userId,
                 roomId: room.id,
                 message: message,
-            },
-        ])
+            })
+        }
     }
 
     function getApiReply() {
