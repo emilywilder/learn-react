@@ -47,13 +47,12 @@ export function useConnectionStore(roomId: number): boolean {
 interface ConnectionType {
     connect: Function
     disconnect: Function
+    on: Function
 }
 
-export function createConnection(
-    serverUrl: string,
-    roomId: number
-): ConnectionType {
-    const identifier = `${serverUrl}:${roomId}`
+export function createConnection(): ConnectionType {
+    const roomId = 0
+    const identifier = `${serverUrl}/rooms/${roomId}`
 
     const connect = () => {
         addConnection(roomId)
@@ -65,5 +64,13 @@ export function createConnection(
         console.log(`disconnected from ${identifier}`)
     }
 
-    return { connect: connect, disconnect: disconnect }
+    const on = (event: string, cb: Function) => {
+        switch (event) {
+            case "message": {
+                console.log(`on ${event}: ${cb}`)
+            }
+        }
+    }
+
+    return { connect: connect, disconnect: disconnect, on: on }
 }
