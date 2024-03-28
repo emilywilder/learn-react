@@ -14,7 +14,14 @@ function ChatRoom({ roomId }) {
     }, [roomId, messages]) // ✅ All dependencies declared
     // ...
     const title = "Replaces Messages on Each New Message"
-    return <ChatRoomRender roomId={roomId} title={title} />
+    return (
+        <ChatRoomRender
+            roomId={roomId}
+            title={title}
+            messages={messages}
+            setMessages={setMessages}
+        />
+    )
 }
 
 export default ChatRoom

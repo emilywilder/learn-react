@@ -24,8 +24,7 @@ function findUserById(userId) {
     return users.find((x) => x.id === userId)
 }
 
-export function ChatRoomRender({ roomId, title }) {
-    const [messages, setMessages] = useState([])
+export function ChatRoomRender({ roomId, title, messages, setMessages }) {
     const [getReply, setGetReply] = useState(false)
 
     const maxMessageId = messages.reduce(

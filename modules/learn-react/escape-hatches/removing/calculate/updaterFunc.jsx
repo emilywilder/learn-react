@@ -14,7 +14,14 @@ function ChatRoom({ roomId }) {
     }, [roomId]) // ✅ All dependencies declared
     // ...
     const title = "Uses Updater Function to Update Messages"
-    return <ChatRoomRender roomId={roomId} title={title} />
+    return (
+        <ChatRoomRender
+            roomId={roomId}
+            title={title}
+            messages={messages}
+            setMessages={setMessages}
+        />
+    )
 }
 
 export default ChatRoom
