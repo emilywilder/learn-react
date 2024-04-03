@@ -44,72 +44,37 @@ export function useConnectionStore(roomId: number): boolean {
     )
 }
 
-class FakeSocket {
-    _connect: Function | null = null
-    _disconnect: Function | null = null
-    _on: Function | null = null
-    _onMessage: Function | null = null
+export class FakeSocket {
+    roomId
+    identifier: string = ""
+    callback: Function = (msg: Object) => console.log(msg)
 
-    get connect(): Function | null {
-        return this._connect
+    constructor(roomId: number) {
+        this.roomId = roomId
     }
 
-    set connect(newConnect: Function) {
-        this._connect = newConnect
+    connect() {
+        addConnection(this.roomId)
+        this.identifier = `${serverUrl}/rooms/${this.roomId}`
+        console.log(`connected to ${this.identifier}`)
     }
 
-    get disconnect(): Function | null {
-        return this._disconnect
+    disconnect() {
+        removeConnection(this.roomId)
+        console.log(`disconnected from ${this.identifier}`)
     }
 
-    set disconnect(newDisconnect: Function) {
-        this._disconnect = newDisconnect
-    }
-
-    get on(): Function | null {
-        return this._on
-    }
-
-    set on(newOn: Function) {
-        this._on = newOn
-    }
-
-    get onMessage(): Function | null {
-        return this._onMessage
-    }
-
-    set onMessage(newOnMessage: Function) {
-        this._onMessage = newOnMessage
-    }
-}
-
-const socket = new FakeSocket()
-
-export function getSocket(): FakeSocket {
-    return socket
-}
-
-export function createConnection(): FakeSocket {
-    const roomId = 0
-    const identifier = `${serverUrl}/rooms/${roomId}`
-
-    socket.connect = () => {
-        addConnection(roomId)
-        console.log(`connected to ${identifier}`)
-    }
-
-    socket.disconnect = () => {
-        removeConnection(roomId)
-        console.log(`disconnected from ${identifier}`)
-    }
-
-    socket.on = (event: string, cb: Function) => {
+    on(event: string, cb: Function) {
         switch (event) {
             case "message": {
-                socket.onMessage = cb
+                this.callback = cb
             }
         }
     }
 
-    return socket
+    message(msg: Object) {
+        this.callback(msg)
+    }
 }
+
+export const createConnection = () => new FakeSocket(0)

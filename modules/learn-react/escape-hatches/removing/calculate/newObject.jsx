@@ -1,6 +1,11 @@
-import { createConnection, getSocket } from "./net"
-import { useEffect, useState } from "react"
+import { FakeSocket } from "./net"
+import { useEffect, useRef, useState } from "react"
 import { ChatRoomRender } from "./Chat"
+
+const socket = new FakeSocket(0)
+const createConnection = () => {
+    return socket
+}
 
 function ChatRoom({ roomId }) {
     const [messages, setMessages] = useState([])
@@ -14,7 +19,7 @@ function ChatRoom({ roomId }) {
     }, [roomId, messages]) // ✅ All dependencies declared
     // ...
     const title = "Replaces Messages on Each New Message"
-    const socket = getSocket()
+
     return (
         <ChatRoomRender
             roomId={roomId}
