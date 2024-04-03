@@ -1,9 +1,10 @@
-import { createRef, useEffect, useState } from "react"
+import { createRef, useEffect, useRef, useState } from "react"
 import { useConnectionStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
 
 export const ChatContext = createContext()
+const replyRef = createRef(false)
 
 export const chatrooms = [
     { id: 0, name: "General" },
@@ -25,7 +26,7 @@ function findUserById(userId) {
 }
 
 export function ChatRoomRender({ roomId, title, messages, socket }) {
-    const [getReply, setGetReply] = useState(false)
+    const getReply = useRef(replyRef)
 
     const room = findRoomById(roomId)
     const roomMessages = messages.filter((m) => m.roomId === room.id)
@@ -54,14 +55,14 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
         return message.userId === prev.userId
     }
 
-    if (getReply) {
+    if (getReply.current === true) {
         getApiReply()
-        setGetReply(false)
+        getReply.current = false
     }
 
     function handleSubmit(text) {
         addChatMessage(1, text)
-        setGetReply(true)
+        getReply.current = true
     }
 
     useEffect(() => {
