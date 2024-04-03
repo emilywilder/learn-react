@@ -47,6 +47,7 @@ export function useConnectionStore(roomId: number): boolean {
 export class FakeSocket {
     roomId
     identifier: string = ""
+    msgId: number = 0
     callback: Function | null = null
 
     constructor(roomId: number) {
@@ -74,7 +75,11 @@ export class FakeSocket {
 
     message(msg: Object) {
         if (this.callback) {
-            this.callback(msg)
+            this.msgId = this.msgId + 1
+            this.callback({
+                ...msg,
+                id: this.msgId,
+            })
         } else {
             console.debug(
                 `message: ${JSON.stringify(

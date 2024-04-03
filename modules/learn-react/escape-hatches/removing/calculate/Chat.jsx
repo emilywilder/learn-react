@@ -27,18 +27,12 @@ function findUserById(userId) {
 export function ChatRoomRender({ roomId, title, messages, socket }) {
     const [getReply, setGetReply] = useState(false)
 
-    const maxMessageId = messages.reduce(
-        (m, prev) => (m.id > prev.id ? m.id : prev.id),
-        0
-    )
-
     const room = findRoomById(roomId)
     const roomMessages = messages.filter((m) => m.roomId === room.id)
     const msgIds = roomMessages.map((msg) => msg.id)
 
     function addChatMessage(userId, message) {
         socket.message({
-            id: maxMessageId + 1,
             userId: userId,
             roomId: room.id,
             message: message,
