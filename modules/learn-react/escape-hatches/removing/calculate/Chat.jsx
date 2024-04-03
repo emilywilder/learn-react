@@ -72,11 +72,15 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
     })
 
     return (
-        <>
-            <div className="card bg-base-100 shadow-xl h-[26em] w-[20em] m-4 hover:ring-1 ring-blue">
+        <div>
+            <div className="card bg-base-100 shadow-xl w-[20em] m-4 hover:ring-1 ring-blue">
                 <div className="card-body">
                     <div className="card-title">{title}</div>
-                    <p>Welcome to {room.name} Chat!</p>
+                    <p>
+                        Welcome to {room.name} Chat!
+                        <br />
+                        Times connected: {socket.connectionCount}
+                    </p>
 
                     <MessageHistory
                         msgIds={msgIds}
@@ -87,7 +91,7 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
                     <ChatForm handleSubmit={handleSubmit} />
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 

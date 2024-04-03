@@ -49,6 +49,7 @@ export class FakeSocket {
     identifier: string = ""
     msgId: number = 0
     callback: Function | null = null
+    connectionCount: number = 0
 
     constructor(roomId: number) {
         this.roomId = roomId
@@ -56,6 +57,7 @@ export class FakeSocket {
 
     connect() {
         addConnection(this.roomId)
+        this.connectionCount += 1
         this.identifier = `${serverUrl}/rooms/${this.roomId}`
         console.log(`connected to ${this.identifier}`)
     }
