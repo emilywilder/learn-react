@@ -88,10 +88,29 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
                     />
 
                     <ChatForm handleSubmit={handleSubmit}>
-                        Times connected: {socket.connectionCount}
+                        <ReconnectionStatus
+                            count={socket.connectionCount - 2} // account for <StrictMode>
+                        />
                     </ChatForm>
                 </div>
             </div>
+        </div>
+    )
+}
+
+function ReconnectionStatus({ count }) {
+    return (
+        <div className="flex space-x-2 items-center">
+            {count > 0 && (
+                <>
+                    <span className="text-stone-400 ">Reconnected</span>
+                    {count !== 1 && (
+                        <span className="badge badge-primary countdown">
+                            {count}
+                        </span>
+                    )}
+                </>
+            )}
         </div>
     )
 }
