@@ -47,7 +47,7 @@ export function useConnectionStore(roomId: number): boolean {
 export class FakeSocket {
     roomId
     identifier: string = ""
-    callback: Function = (msg: Object) => console.log(msg)
+    callback: Function | null = null
 
     constructor(roomId: number) {
         this.roomId = roomId
@@ -73,7 +73,15 @@ export class FakeSocket {
     }
 
     message(msg: Object) {
-        this.callback(msg)
+        if (this.callback) {
+            this.callback(msg)
+        } else {
+            console.debug(
+                `message: ${JSON.stringify(
+                    msg
+                )} sent without callback specified`
+            )
+        }
     }
 }
 

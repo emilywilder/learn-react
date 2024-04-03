@@ -37,14 +37,12 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
     const msgIds = roomMessages.map((msg) => msg.id)
 
     function addChatMessage(userId, message) {
-        if (socket) {
-            socket.message({
-                id: maxMessageId + 1,
-                userId: userId,
-                roomId: room.id,
-                message: message,
-            })
-        }
+        socket.message({
+            id: maxMessageId + 1,
+            userId: userId,
+            roomId: room.id,
+            message: message,
+        })
     }
 
     function getApiReply() {
