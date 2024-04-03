@@ -1,5 +1,5 @@
 import { FakeSocket } from "./net"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { ChatRoomRender } from "./Chat"
 
 const socket = new FakeSocket(0)
