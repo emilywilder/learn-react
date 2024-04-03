@@ -79,7 +79,6 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
                     <p>
                         Welcome to {room.name} Chat!
                         <br />
-                        Times connected: {socket.connectionCount}
                     </p>
 
                     <MessageHistory
@@ -88,14 +87,16 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
                         messageInGroup={messageInGroup}
                     />
 
-                    <ChatForm handleSubmit={handleSubmit} />
+                    <ChatForm handleSubmit={handleSubmit}>
+                        Times connected: {socket.connectionCount}
+                    </ChatForm>
                 </div>
             </div>
         </div>
     )
 }
 
-function ChatForm({ handleSubmit }) {
+function ChatForm({ handleSubmit, children }) {
     const [text, setText] = useState("")
 
     function handleClick(e) {
@@ -112,10 +113,13 @@ function ChatForm({ handleSubmit }) {
                 onChange={(e) => setText(e.target.value)}
                 required
             />
-            <div className="flex justify-end">
-                <button type="submit" className="btn">
-                    Send
-                </button>
+            <div className="flex justify-between items-center">
+                <div className="order-first">{children}</div>
+                <div className="order-last">
+                    <button type="submit" className="btn">
+                        Send
+                    </button>
+                </div>
             </div>
         </form>
     )
