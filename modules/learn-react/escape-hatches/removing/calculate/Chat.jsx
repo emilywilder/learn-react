@@ -32,11 +32,7 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
     const msgIds = roomMessages.map((msg) => msg.id)
 
     function addChatMessage(userId, message) {
-        socket.message({
-            userId: userId,
-            roomId: room.id,
-            message: message,
-        })
+        socket.message(userId, message)
     }
 
     function getApiReply() {
@@ -58,10 +54,6 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
         return message.userId === prev.userId
     }
 
-    if (!(roomMessages.length > 0)) {
-        addChatMessage(0, "Hello!")
-    }
-
     if (getReply) {
         getApiReply()
         setGetReply(false)
@@ -71,6 +63,12 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
         addChatMessage(1, text)
         setGetReply(true)
     }
+
+    useEffect(() => {
+        if (!(messages.length > 0) && socket.callback) {
+            addChatMessage(0, "Hello!")
+        }
+    })
 
     return (
         <>

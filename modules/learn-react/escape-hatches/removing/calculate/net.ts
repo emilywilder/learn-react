@@ -73,13 +73,16 @@ export class FakeSocket {
         }
     }
 
-    message(msg: Object) {
+    message(userId: number, msg: Object) {
         if (this.callback) {
             this.msgId = this.msgId + 1
-            this.callback({
-                ...msg,
+            const nextMsg = {
                 id: this.msgId,
-            })
+                userId: userId,
+                roomId: this.roomId,
+                message: msg,
+            }
+            this.callback(nextMsg)
         } else {
             console.debug(
                 `message: ${JSON.stringify(
