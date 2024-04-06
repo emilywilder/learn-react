@@ -1,15 +1,15 @@
 import Reconnects from "./Reconnects"
-import EffectEvent from "./EffectEvent"
-import FunctionDep from "./FunctionDep"
-import VisitCounts from "./VisitCounts"
+// import EffectEvent from "./EffectEvent"
+// import FunctionDep from "./FunctionDep"
+// import VisitCounts from "./VisitCounts"
 
 export default function NotReacting() {
     return (
-        <>
-            <Reconnects />
-            <EffectEvent />
+        <div className="h-full flex flex-wrap">
+            <Reconnects roomId={0} />
+            {/* <EffectEvent />
             <FunctionDep />
-            <VisitCounts />
-        </>
+            <VisitCounts /> */}
+        </div>
     )
 }

@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react"
 
+import { FakeSocket } from "./net"
+import { ChatRoomRender } from "./Chat"
+
+const socket = new FakeSocket(0)
+const createConnection = () => {
+    return socket
+}
+
 function ChatRoom({ roomId }) {
     const [messages, setMessages] = useState([])
     const [isMuted, setIsMuted] = useState(false)
@@ -16,6 +24,17 @@ function ChatRoom({ roomId }) {
         return () => connection.disconnect()
     }, [roomId, isMuted]) // ✅ All dependencies declared
     // ...
+    const title = "Reconnects When a Message is Received"
+    const playSound = () => console.log("sound played")
+
+    return (
+        <ChatRoomRender
+            roomId={roomId}
+            title={title}
+            messages={messages}
+            socket={socket}
+        />
+    )
 }
 
 export default ChatRoom
