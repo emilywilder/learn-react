@@ -1,0 +1,17 @@
+function ChatRoom({ roomId, onReceiveMessage }) {
+    const [messages, setMessages] = useState([])
+
+    const onMessage = useEffectEvent((receivedMessage) => {
+        onReceiveMessage(receivedMessage)
+    })
+
+    useEffect(() => {
+        const connection = createConnection()
+        connection.connect()
+        connection.on("message", (receivedMessage) => {
+            onMessage(receivedMessage)
+        })
+        return () => connection.disconnect()
+    }, [roomId]) // ✅ All dependencies declared
+    // ...
+}
