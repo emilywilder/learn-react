@@ -13,6 +13,7 @@ function Chat({ roomId, notificationCount }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
+    const logVisit = () => {}
 }
 
 export default Chat
