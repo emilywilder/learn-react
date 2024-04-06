@@ -21,3 +21,5 @@ function ChatRoom({ roomId }) {
     }, [roomId]) // ✅ All dependencies declared
     // ...
 }
+
+export default ChatRoom

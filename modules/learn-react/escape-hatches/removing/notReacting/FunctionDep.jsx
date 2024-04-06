@@ -1,3 +1,5 @@
+import { useState, useEffect, useEffectEvent } from "react"
+
 function ChatRoom({ roomId, onReceiveMessage }) {
     const [messages, setMessages] = useState([])
 
@@ -15,3 +17,5 @@ function ChatRoom({ roomId, onReceiveMessage }) {
     }, [roomId]) // ✅ All dependencies declared
     // ...
 }
+
+export default ChatRoom
