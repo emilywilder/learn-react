@@ -22,6 +22,7 @@
     "eslint": "8.56.0",
     "eslint-config-next": "14.1.0",
     "eslint-plugin-react-hooks": "^0.0.0-experimental-e3ebcd54b-20240405",
+    "file-loader": "^6.2.0",
     "html-loader": "^5.0.0",
     "miragejs": "^0.1.48",
     "next": "^14.1.0",
