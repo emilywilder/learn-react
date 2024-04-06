@@ -9,6 +9,8 @@ function Chat({ roomId, notificationCount }) {
 
     useEffect(() => {
         onVisit(roomId)
+        // eslint doesn't interpret useEffectEvent correctly
+        // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
 }

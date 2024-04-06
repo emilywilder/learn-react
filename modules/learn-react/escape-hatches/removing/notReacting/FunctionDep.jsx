@@ -16,6 +16,8 @@ function ChatRoom({ roomId, onReceiveMessage }) {
             onMessage(receivedMessage)
         })
         return () => connection.disconnect()
+        // eslint doesn't interpret useEffectEvent correctly
+        // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
 }
