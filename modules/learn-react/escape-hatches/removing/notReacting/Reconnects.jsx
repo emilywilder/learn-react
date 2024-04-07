@@ -27,7 +27,7 @@ function ChatRoom({ roomId }) {
         return () => connection.disconnect()
     }, [roomId, isMuted, playSound]) // ✅ All dependencies declared
     // ...
-    const title = "Reconnects When a Message is Received"
+    const title = "Reconnects When Mute is Toggled"
 
     return (
         <ChatRoomRender
