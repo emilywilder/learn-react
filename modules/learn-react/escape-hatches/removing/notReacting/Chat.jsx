@@ -4,6 +4,7 @@ import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
 
 export const ChatContext = createContext()
+export const SfxContext = createContext()
 const replyRef = createRef(false)
 
 export const chatrooms = [

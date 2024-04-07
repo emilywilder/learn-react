@@ -1,11 +1,7 @@
-import { useEffect, useState } from "react"
-import useSound from "use-sound"
-
-import messageSendSfx from "/public/sounds/msg-notification-high.ogg"
-import messageRecvSfx from "/public/sounds/msg-notification-low.ogg"
+import { useContext, useEffect, useState } from "react"
 
 import { FakeSocket } from "./net"
-import { ChatRoomRender } from "./Chat"
+import { ChatRoomRender, SfxContext } from "./Chat"
 
 const socket = new FakeSocket(0)
 const createConnection = () => {
@@ -15,9 +11,7 @@ const createConnection = () => {
 function ChatRoom({ roomId }) {
     const [messages, setMessages] = useState([])
     const [isMuted, setIsMuted] = useState(false)
-    const [playSend] = useSound(messageSendSfx) // not in example, must be in initialization
-    const [playRecv] = useSound(messageRecvSfx) // not in example, must be in initialization
-    const playSound = (msg) => (msg.userId === 0 ? playRecv() : playSend())
+    const playSound = useContext(SfxContext) // not in example
 
     useEffect(() => {
         const connection = createConnection()
@@ -26,6 +20,7 @@ function ChatRoom({ roomId }) {
             setMessages((msgs) => [...msgs, receivedMessage])
             if (!isMuted) {
                 playSound(receivedMessage)
+                // example line was:
                 // playSound()
             }
         })

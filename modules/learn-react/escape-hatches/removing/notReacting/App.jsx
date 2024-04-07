@@ -1,15 +1,28 @@
+import useSound from "use-sound"
+
+import messageSendSfx from "/public/sounds/msg-notification-high.ogg"
+import messageRecvSfx from "/public/sounds/msg-notification-low.ogg"
+import { SfxContext } from "./Chat"
+
 import Reconnects from "./Reconnects"
 // import EffectEvent from "./EffectEvent"
 // import FunctionDep from "./FunctionDep"
 // import VisitCounts from "./VisitCounts"
 
 export default function NotReacting() {
+    const [playSend] = useSound(messageSendSfx)
+    const [playRecv] = useSound(messageRecvSfx)
+
+    const playSound = (msg) => (msg.userId === 0 ? playRecv() : playSend())
+
     return (
         <div className="h-full flex flex-wrap">
-            <Reconnects roomId={0} />
-            {/* <EffectEvent />
+            <SfxContext.Provider value={playSound}>
+                <Reconnects roomId={0} />
+                {/* <EffectEvent />
             <FunctionDep />
             <VisitCounts /> */}
+            </SfxContext.Provider>
         </div>
     )
 }
