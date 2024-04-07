@@ -2,6 +2,7 @@ import { createRef, useEffect, useRef, useState } from "react"
 import { useConnectionStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
+import { Card } from "./Card"
 
 export const ChatContext = createContext()
 export const SfxContext = createContext()
@@ -74,27 +75,26 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
 
     return (
         <div>
-            <div className="card bg-base-100 shadow-xl w-[20em] m-4 hover:ring-1 ring-blue">
-                <div className="card-body">
-                    <div className="card-title">{title}</div>
-                    <p>
+            <Card>
+                <Card.Title>{title}</Card.Title>
+                <Card.Content>
+                    <Card.Description>
                         Welcome to {room.name} Chat!
-                        <br />
-                    </p>
-
+                    </Card.Description>
                     <MessageHistory
                         msgIds={msgIds}
                         findMessageById={findMessageById}
                         messageInGroup={messageInGroup}
                     />
-
+                </Card.Content>
+                <Card.Actions>
                     <ChatForm handleSubmit={handleSubmit}>
                         <ReconnectionStatus
                             count={socket.connectionCount - 2} // account for <StrictMode>
                         />
                     </ChatForm>
-                </div>
-            </div>
+                </Card.Actions>
+            </Card>
         </div>
     )
 }
