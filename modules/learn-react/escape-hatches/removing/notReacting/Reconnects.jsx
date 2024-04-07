@@ -19,13 +19,14 @@ function ChatRoom({ roomId }) {
         connection.on("message", (receivedMessage) => {
             setMessages((msgs) => [...msgs, receivedMessage])
             if (!isMuted) {
-                playSound(receivedMessage)
-                // example line was:
-                // playSound()
+                playSound()
             }
         })
         return () => connection.disconnect()
     }, [roomId, isMuted, playSound]) // ✅ All dependencies declared
+    // original line:
+    // }, [roomId, isMuted]) // ✅ All dependencies declared
+
     // ...
     const title = "Reconnects When Mute is Toggled"
 
