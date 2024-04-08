@@ -49,6 +49,7 @@ export function ChatRoomRender({
     socket,
     isMuted,
     setIsMuted,
+    children,
 }) {
     const getReply = useRef(replyRef)
 
@@ -108,9 +109,7 @@ export function ChatRoomRender({
                             />
                         </Card.Title.Control>
                     </Card.Title>
-                    <Card.Description>
-                        Welcome to {room.name} Chat!
-                    </Card.Description>
+                    <Card.Description>{children}</Card.Description>
                     <MessageHistory
                         msgIds={msgIds}
                         findMessageById={findMessageById}
