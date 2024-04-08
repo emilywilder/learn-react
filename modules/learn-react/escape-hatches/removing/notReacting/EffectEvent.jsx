@@ -1,10 +1,19 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useContext } from "react"
 // unable to import as described in the example
 import { experimental_useEffectEvent as useEffectEvent } from "react"
+
+import { FakeSocket } from "./net"
+import { ChatRoomRender, SfxContext } from "./Chat"
+
+const socket = new FakeSocket(0)
+const createConnection = () => {
+    return socket
+}
 
 function ChatRoom({ roomId }) {
     const [messages, setMessages] = useState([])
     const [isMuted, setIsMuted] = useState(false)
+    const playSound = useContext(SfxContext) // not in example
 
     const onMessage = useEffectEvent((receivedMessage) => {
         setMessages((msgs) => [...msgs, receivedMessage])
@@ -24,6 +33,18 @@ function ChatRoom({ roomId }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
+    const title = "Uses useEffectEvent()"
+
+    return (
+        <ChatRoomRender
+            roomId={roomId}
+            title={title}
+            messages={messages}
+            socket={socket}
+            isMuted={isMuted}
+            setIsMuted={setIsMuted}
+        />
+    )
 }
 
 export default ChatRoom
