@@ -43,7 +43,10 @@ function ChatRoom({ roomId }) {
             socket={socket}
             isMuted={isMuted}
             setIsMuted={setIsMuted}
-        />
+        >
+            This chat uses useEffectEvent() to separate the mute toggle from the
+            connectivity functions, and toggling mute doesn&apos;t reconnect.
+        </ChatRoomRender>
     )
 }
 
