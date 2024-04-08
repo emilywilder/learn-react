@@ -102,12 +102,14 @@ export function ChatRoomRender({
                 <Card.Body>
                     <Card.Title>
                         {title}
-                        <Card.Title.Control>
-                            <MuteCheckbox
-                                checked={isMuted}
-                                onToggle={setIsMuted}
-                            />
-                        </Card.Title.Control>
+                        {isMuted !== undefined && (
+                            <Card.Title.Control>
+                                <MuteCheckbox
+                                    checked={isMuted}
+                                    onToggle={setIsMuted}
+                                />
+                            </Card.Title.Control>
+                        )}
                     </Card.Title>
                     <Card.Description>{children}</Card.Description>
                     <MessageHistory
