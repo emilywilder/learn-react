@@ -36,6 +36,8 @@ function ChatRoom({ roomId }) {
             title={title}
             messages={messages}
             socket={socket}
+            isMuted={isMuted}
+            setIsMuted={setIsMuted}
         />
     )
 }

@@ -3,10 +3,25 @@ import { useConnectionStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
 import { Card } from "./Card"
+import { VolumeOn, VolumeOff } from "@/components/svg"
 
 export const ChatContext = createContext()
 export const SfxContext = createContext()
 const replyRef = createRef(false)
+
+function MuteCheckbox({ checked, onToggle }) {
+    return (
+        <label className="swap swap-rotate">
+            <input type="checkbox" onChange={(e) => onToggle(!checked)} />
+            <div className="swap-off">
+                <VolumeOn />
+            </div>
+            <div className="swap-on">
+                <VolumeOff />
+            </div>
+        </label>
+    )
+}
 
 export const chatrooms = [
     { id: 0, name: "General" },
@@ -27,7 +42,14 @@ function findUserById(userId) {
     return users.find((x) => x.id === userId)
 }
 
-export function ChatRoomRender({ roomId, title, messages, socket }) {
+export function ChatRoomRender({
+    roomId,
+    title,
+    messages,
+    socket,
+    isMuted,
+    setIsMuted,
+}) {
     const getReply = useRef(replyRef)
 
     const room = findRoomById(roomId)
@@ -76,8 +98,16 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
     return (
         <div>
             <Card>
-                <Card.Title>{title}</Card.Title>
-                <Card.Content>
+                <Card.Body>
+                    <Card.Title>
+                        {title}
+                        <Card.Title.Control>
+                            <MuteCheckbox
+                                checked={isMuted}
+                                onToggle={setIsMuted}
+                            />
+                        </Card.Title.Control>
+                    </Card.Title>
                     <Card.Description>
                         Welcome to {room.name} Chat!
                     </Card.Description>
@@ -86,14 +116,14 @@ export function ChatRoomRender({ roomId, title, messages, socket }) {
                         findMessageById={findMessageById}
                         messageInGroup={messageInGroup}
                     />
-                </Card.Content>
-                <Card.Actions>
-                    <ChatForm handleSubmit={handleSubmit}>
-                        <ReconnectionStatus
-                            count={socket.connectionCount - 2} // account for <StrictMode>
-                        />
-                    </ChatForm>
-                </Card.Actions>
+                    <Card.Actions>
+                        <ChatForm handleSubmit={handleSubmit}>
+                            <ReconnectionStatus
+                                count={socket.connectionCount - 2} // account for <StrictMode>
+                            />
+                        </ChatForm>
+                    </Card.Actions>
+                </Card.Body>
             </Card>
         </div>
     )
