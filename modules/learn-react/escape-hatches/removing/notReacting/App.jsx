@@ -4,9 +4,9 @@ import useSound from "use-sound"
 import messageRecvSfx from "/public/sounds/msg-notification-low.ogg"
 import { SfxContext } from "./Chat"
 
-import Reconnects from "./Reconnects"
-import EffectEvent from "./EffectEvent"
-import FunctionDep from "./FunctionDep"
+import MuteToggle from "./MuteToggle"
+import MuteToggleFixed from "./MuteToggleFixed"
+import FunctionDepFixed from "./FunctionDepFixed"
 // import VisitCounts from "./VisitCounts"
 
 export default function NotReacting() {
@@ -18,9 +18,9 @@ export default function NotReacting() {
     return (
         <div className="h-full flex flex-wrap">
             <SfxContext.Provider value={playSound}>
-                <Reconnects roomId={0} />
-                <EffectEvent roomId={0} />
-                <FunctionDep roomId={0} />
+                <MuteToggle roomId={0} />
+                <MuteToggleFixed roomId={0} />
+                <FunctionDepFixed roomId={0} />
                 {/* <VisitCounts /> */}
             </SfxContext.Provider>
         </div>
