@@ -28,7 +28,7 @@ function ChatRoom({ roomId }) {
     // }, [roomId, isMuted]) // ✅ All dependencies declared
 
     // ...
-    const title = "Reconnects When Mute is Toggled"
+    const title = "Reconnects"
 
     return (
         <ChatRoomRender
@@ -38,7 +38,11 @@ function ChatRoom({ roomId }) {
             socket={socket}
             isMuted={isMuted}
             setIsMuted={setIsMuted}
-        />
+        >
+            This chat has the mute state as a necessary dependency of its
+            useEffect. This has the side effect of the chat room reconnecting
+            whenever mute is toggled.
+        </ChatRoomRender>
     )
 }
 
