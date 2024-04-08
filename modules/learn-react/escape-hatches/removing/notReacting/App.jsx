@@ -6,6 +6,7 @@ import { SfxContext } from "./Chat"
 
 import MuteToggle from "./MuteToggle"
 import MuteToggleFixed from "./MuteToggleFixed"
+import FunctionDep from "./FunctionDep"
 import FunctionDepFixed from "./FunctionDepFixed"
 // import VisitCounts from "./VisitCounts"
 
@@ -20,6 +21,7 @@ export default function NotReacting() {
             <SfxContext.Provider value={playSound}>
                 <MuteToggle roomId={0} />
                 <MuteToggleFixed roomId={0} />
+                <FunctionDep roomId={0} />
                 <FunctionDepFixed roomId={0} />
                 {/* <VisitCounts /> */}
             </SfxContext.Provider>
