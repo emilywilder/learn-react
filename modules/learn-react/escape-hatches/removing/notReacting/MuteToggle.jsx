@@ -28,7 +28,7 @@ function ChatRoom({ roomId }) {
     // }, [roomId, isMuted]) // ✅ All dependencies declared
 
     // ...
-    const title = "Reconnects"
+    const title = "Mute Toggle"
 
     return (
         <ChatRoomRender

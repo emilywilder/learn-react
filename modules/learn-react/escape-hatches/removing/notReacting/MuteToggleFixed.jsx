@@ -33,7 +33,7 @@ function ChatRoom({ roomId }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
-    const title = "Uses useEffectEvent()"
+    const title = "Mute Toggle Fixed"
 
     return (
         <ChatRoomRender
