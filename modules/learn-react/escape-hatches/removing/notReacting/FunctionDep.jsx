@@ -1,9 +1,19 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useContext } from "react"
 // unable to import as described in the example
 import { experimental_useEffectEvent as useEffectEvent } from "react"
 
+import { FakeSocket } from "./net"
+import { ChatRoomRender, ChatContext } from "./Chat"
+
+const socket = new FakeSocket(0)
+const createConnection = () => {
+    return socket
+}
+
 function ChatRoom({ roomId, onReceiveMessage }) {
-    const [messages, setMessages] = useState([])
+    // this line from the exmaple doesn't work due to
+    // the onReceiveMessage needing setMessage()
+    // const [messages, setMessages] = useState([])
 
     const onMessage = useEffectEvent((receivedMessage) => {
         onReceiveMessage(receivedMessage)
@@ -20,6 +30,32 @@ function ChatRoom({ roomId, onReceiveMessage }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
+    const title = "Uses a function dep"
+    const messages = useContext(ChatContext)
+
+    return (
+        <ChatRoomRender
+            roomId={roomId}
+            title={title}
+            messages={messages}
+            socket={socket}
+        >
+            This chat uses useEffectEvent() to separate the mute toggle from the
+            connectivity functions, and toggling mute doesn&apos;t reconnect.
+        </ChatRoomRender>
+    )
 }
 
-export default ChatRoom
+export default function FunctionDep({ roomId }) {
+    const [messages, setMessages] = useState([])
+    return (
+        <ChatContext.Provider value={messages}>
+            <ChatRoom
+                roomId={roomId}
+                onReceiveMessage={(receivedMessage) => {
+                    setMessages((msgs) => [...msgs, receivedMessage])
+                }}
+            />
+        </ChatContext.Provider>
+    )
+}

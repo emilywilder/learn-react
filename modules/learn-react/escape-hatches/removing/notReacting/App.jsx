@@ -6,7 +6,7 @@ import { SfxContext } from "./Chat"
 
 import Reconnects from "./Reconnects"
 import EffectEvent from "./EffectEvent"
-// import FunctionDep from "./FunctionDep"
+import FunctionDep from "./FunctionDep"
 // import VisitCounts from "./VisitCounts"
 
 export default function NotReacting() {
@@ -20,7 +20,7 @@ export default function NotReacting() {
             <SfxContext.Provider value={playSound}>
                 <Reconnects roomId={0} />
                 <EffectEvent roomId={0} />
-                {/* <FunctionDep /> */}
+                <FunctionDep roomId={0} />
                 {/* <VisitCounts /> */}
             </SfxContext.Provider>
         </div>
