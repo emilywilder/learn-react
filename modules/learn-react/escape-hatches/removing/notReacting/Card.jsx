@@ -11,7 +11,7 @@ Card.Control = function CardControl({ children }) {
 }
 
 Card.Title = function CardTitle({ children }) {
-    return <h1 className="card-title order-between">{children}</h1>
+    return <h1 className="card-title justify-between">{children}</h1>
 }
 
 Card.Title.Control = function CardTitleControl({ children }) {
