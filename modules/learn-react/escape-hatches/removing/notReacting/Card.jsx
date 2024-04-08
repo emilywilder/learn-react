@@ -1,13 +1,21 @@
 export function Card({ children }) {
     return (
         <div className="card bg-base-100 shadow-xl w-[20em] m-4 hover:ring-1 ring-blue">
-            <div className="card-body">{children}</div>
+            {children}
         </div>
     )
 }
 
+Card.Control = function CardControl({ children }) {
+    return <div className="absolute top-6 right-6">{children}</div>
+}
+
 Card.Title = function CardTitle({ children }) {
-    return <h1 className="card-title order-first">{children}</h1>
+    return <h1 className="card-title order-between">{children}</h1>
+}
+
+Card.Title.Control = function CardTitleControl({ children }) {
+    return <div className="order-last">{children}</div>
 }
 
 Card.Description = function CardDescription({ children }) {
@@ -19,8 +27,8 @@ Card.Description = function CardDescription({ children }) {
     )
 }
 
-Card.Content = function CardContent({ children }) {
-    return <>{children}</>
+Card.Body = function CardBody({ children }) {
+    return <div className="card-body">{children}</div>
 }
 
 Card.Actions = function CardActions({ children }) {
