@@ -30,7 +30,7 @@ function ChatRoom({ roomId, onReceiveMessage }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
-    const title = "Uses a function dep"
+    const title = "Function Dependency Fixed"
     const messages = useContext(ChatContext)
 
     return (
@@ -40,8 +40,8 @@ function ChatRoom({ roomId, onReceiveMessage }) {
             messages={messages}
             socket={socket}
         >
-            This chat uses useEffectEvent() to separate the mute toggle from the
-            connectivity functions, and toggling mute doesn&apos;t reconnect.
+            This chat receives a function to handle messages being received, but
+            uses useEffectEvent() to handle calling the onReceiveMessage event.
         </ChatRoomRender>
     )
 }
