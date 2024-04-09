@@ -72,7 +72,7 @@ export function ChatRoomRender({
     }
 
     function findMessageById(msgId) {
-        return messages.find((x) => x.id === msgId)
+        return roomMessages.find((x) => x.id === msgId)
     }
 
     function messageInGroup(msgId) {
