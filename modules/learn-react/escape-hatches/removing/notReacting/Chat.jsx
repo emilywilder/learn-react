@@ -92,7 +92,7 @@ export function ChatRoomRender({
     }
 
     useEffect(() => {
-        if (!(messages.length > 0) && socket.callback) {
+        if (!(roomMessages.length > 0) && socket.callback) {
             addChatMessage(0, "Hello!")
         }
     })
