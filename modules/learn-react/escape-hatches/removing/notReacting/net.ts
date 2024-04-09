@@ -95,4 +95,5 @@ export class FakeSocket {
     }
 }
 
-export const createConnection = () => new FakeSocket(0)
+export const createConnection = (roomId: number): FakeSocket =>
+    new FakeSocket(roomId)
