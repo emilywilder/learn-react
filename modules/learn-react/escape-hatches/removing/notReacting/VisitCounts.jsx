@@ -4,13 +4,12 @@ import { experimental_useEffectEvent as useEffectEvent } from "react"
 
 // import { createConnection } from "./net"
 import { createConnection } from "./net"
-import { ChatRoomRender, findRoomById } from "./Chat"
+import { ChatRoomRender, logVisit, CountsContext } from "./Chat"
 
 function Chat({ roomId, notificationCount }) {
     // not in example -- start
     const [messages, setMessages] = useState([])
     const connectionRef = useRef(createConnection(roomId))
-    const room = findRoomById(roomId)
     // not in example -- end
     const onVisit = useEffectEvent((visitedRoomId) => {
         logVisit(visitedRoomId, notificationCount)
@@ -31,8 +30,7 @@ function Chat({ roomId, notificationCount }) {
         // eslint-disable-next-line
     }, [roomId]) // ✅ All dependencies declared
     // ...
-    const logVisit = (roomId, count) =>
-        console.log(`Visited ${room.name} chat ${count} times`)
+
     const title = "Visit Counts"
 
     return (
@@ -41,13 +39,21 @@ function Chat({ roomId, notificationCount }) {
             title={title}
             messages={messages}
             socket={connectionRef.current}
-        >
-            Welcome to {room.name} chat!
-        </ChatRoomRender>
+        ></ChatRoomRender>
     )
 }
 
-export default function VisitCounts({ roomId }) {
+export default function VisitCounts() {
     const [counts, setCounts] = useState({ 0: 1 })
-    return <Chat roomId={roomId} notificationCount={counts[0]} />
+    const [selected, setSelected] = useState(0)
+
+    return (
+        <CountsContext.Provider value={setSelected}>
+            <Chat
+                key={selected}
+                roomId={selected}
+                notificationCount={counts[0]}
+            />
+        </CountsContext.Provider>
+    )
 }

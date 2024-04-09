@@ -1,4 +1,4 @@
-import { createRef, useEffect, useRef, useState } from "react"
+import { createRef, useContext, useEffect, useRef, useState } from "react"
 import { useConnectionStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
@@ -7,6 +7,7 @@ import { VolumeOn, VolumeOff } from "@/components/svg"
 
 export const ChatContext = createContext()
 export const SfxContext = createContext()
+export const CountsContext = createContext()
 const replyRef = createRef(false)
 
 function MuteCheckbox({ checked, onToggle }) {
@@ -96,6 +97,8 @@ export function ChatRoomRender({
         }
     })
 
+    const setSelected = useContext(CountsContext)
+
     return (
         <div>
             <Card>
@@ -110,8 +113,19 @@ export function ChatRoomRender({
                                 />
                             </Card.Title.Control>
                         )}
+                        {setSelected !== undefined && (
+                            <Card.Title.Control>
+                                <RoomMenu setSelected={setSelected} />
+                            </Card.Title.Control>
+                        )}
                     </Card.Title>
-                    <Card.Description>{children}</Card.Description>
+                    <Card.Description>
+                        {setSelected !== undefined && (
+                            <>Welcome to {room.name} chat!</>
+                        )}
+                        {children}
+                    </Card.Description>
+
                     <MessageHistory
                         msgIds={msgIds}
                         findMessageById={findMessageById}
@@ -243,6 +257,5 @@ export function RoomMenu({ setSelected }) {
     )
 }
 
-export function logVisit(roomId) {
-    console.log(`In room ${roomId}`)
-}
+export const logVisit = (roomId, count) =>
+    console.log(`Visited ${findRoomById(roomId).name} chat ${count} times`)

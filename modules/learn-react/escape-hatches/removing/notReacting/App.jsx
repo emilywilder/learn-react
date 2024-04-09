@@ -23,7 +23,7 @@ export default function NotReacting() {
                 <MuteToggleFixed roomId={0} />
                 <FunctionDep roomId={0} />
                 <FunctionDepFixed roomId={0} />
-                <VisitCounts roomId={0} />
+                <VisitCounts />
             </SfxContext.Provider>
         </div>
     )
