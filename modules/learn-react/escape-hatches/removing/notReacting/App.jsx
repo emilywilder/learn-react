@@ -8,7 +8,7 @@ import MuteToggle from "./MuteToggle"
 import MuteToggleFixed from "./MuteToggleFixed"
 import FunctionDep from "./FunctionDep"
 import FunctionDepFixed from "./FunctionDepFixed"
-// import VisitCounts from "./VisitCounts"
+import VisitCounts from "./VisitCounts"
 
 export default function NotReacting() {
     const [playSound] = useSound(messageRecvSfx)
@@ -23,7 +23,7 @@ export default function NotReacting() {
                 <MuteToggleFixed roomId={0} />
                 <FunctionDep roomId={0} />
                 <FunctionDepFixed roomId={0} />
-                {/* <VisitCounts /> */}
+                <VisitCounts roomId={0} />
             </SfxContext.Provider>
         </div>
     )
