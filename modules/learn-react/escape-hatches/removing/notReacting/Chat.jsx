@@ -7,7 +7,7 @@ import { VolumeOn, VolumeOff } from "@/components/svg"
 
 export const ChatContext = createContext()
 export const SfxContext = createContext()
-export const CountsContext = createContext()
+export const CountsContext = createContext([])
 const replyRef = createRef(false)
 
 function MuteCheckbox({ checked, onToggle }) {
@@ -50,6 +50,7 @@ export function ChatRoomRender({
     socket,
     isMuted,
     setIsMuted,
+    notificationCount,
     children,
 }) {
     const getReply = useRef(replyRef)
@@ -97,7 +98,7 @@ export function ChatRoomRender({
         }
     })
 
-    const setSelected = useContext(CountsContext)
+    const [setSelected, _] = useContext(CountsContext)
 
     return (
         <div>
@@ -119,12 +120,19 @@ export function ChatRoomRender({
                             </Card.Title.Control>
                         )}
                     </Card.Title>
-                    <Card.Description>
-                        {setSelected !== undefined && (
-                            <>Welcome to {room.name} chat!</>
-                        )}
-                        {children}
-                    </Card.Description>
+
+                    <Card.Description>{children}</Card.Description>
+
+                    {setSelected !== undefined && (
+                        <Card.Description>
+                            Welcome to {room.name} chat!
+                            <br />
+                            You have visited this chat room {
+                                notificationCount
+                            }{" "}
+                            times.
+                        </Card.Description>
+                    )}
 
                     <MessageHistory
                         msgIds={msgIds}
@@ -133,9 +141,11 @@ export function ChatRoomRender({
                     />
                     <Card.Actions>
                         <ChatForm handleSubmit={handleSubmit}>
-                            <ReconnectionStatus
-                                count={socket.connectionCount - 2} // account for <StrictMode>
-                            />
+                            {setSelected === undefined && (
+                                <ReconnectionStatus
+                                    count={socket.connectionCount - 2} // account for <StrictMode>
+                                />
+                            )}
                         </ChatForm>
                     </Card.Actions>
                 </Card.Body>
@@ -256,6 +266,3 @@ export function RoomMenu({ setSelected }) {
         </details>
     )
 }
-
-export const logVisit = (roomId, count) =>
-    console.log(`Visited ${findRoomById(roomId).name} chat ${count} times`)

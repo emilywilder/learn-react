@@ -4,7 +4,7 @@ import { experimental_useEffectEvent as useEffectEvent } from "react"
 
 // import { createConnection } from "./net"
 import { createConnection } from "./net"
-import { ChatRoomRender, logVisit, CountsContext, ChatContext } from "./Chat"
+import { ChatRoomRender, CountsContext, ChatContext } from "./Chat"
 
 function Chat({ roomId, notificationCount }) {
     // not in example -- start
@@ -36,6 +36,7 @@ function Chat({ roomId, notificationCount }) {
 
     const title = "Visit Counts"
     const [messages, onReceiveMessage, socket] = useContext(ChatContext)
+    const [_, logVisit] = useContext(CountsContext)
 
     return (
         <ChatRoomRender
@@ -43,13 +44,18 @@ function Chat({ roomId, notificationCount }) {
             title={title}
             messages={messages}
             socket={socket}
-        ></ChatRoomRender>
+            notificationCount={notificationCount}
+        >
+            This chat logs the number of times each room has been visited. It
+            avoids the visit count being incrememnted on its value being
+            reactive by using useEffectEvent().
+        </ChatRoomRender>
     )
 }
 
 export default function VisitCounts() {
     const [messages, setMessages] = useState([])
-    const [counts, setCounts] = useState({ 0: 1 })
+    const [counts, setCounts] = useState({})
     const [selected, setSelected] = useState(0)
     const connectionRef = useRef({})
     if (!(selected in connectionRef.current)) {
@@ -60,12 +66,15 @@ export default function VisitCounts() {
         setMessages((msgs) => [...msgs, receivedMessage])
     }
 
-    const handleChangeRoom = (selected) => {
-        setSelected(selected)
+    const logVisit = (roomId, count) => {
+        setCounts({
+            ...counts,
+            [roomId]: (count || 0) + 1,
+        })
     }
 
     return (
-        <CountsContext.Provider value={handleChangeRoom}>
+        <CountsContext.Provider value={[setSelected, logVisit]}>
             <ChatContext.Provider
                 value={[
                     messages,
@@ -76,7 +85,7 @@ export default function VisitCounts() {
                 <Chat
                     key={selected}
                     roomId={selected}
-                    notificationCount={counts[0]}
+                    notificationCount={counts[selected]}
                 />
             </ChatContext.Provider>
         </CountsContext.Provider>
