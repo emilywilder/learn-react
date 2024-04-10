@@ -5,6 +5,7 @@ import MoveToEvent from "./moveToEvent/App"
 import Unrelated from "./unrelated/App"
 import Calculate from "./calculate/App"
 import NotReacting from "./notReacting/App"
+import Unintended from "./unintended/App"
 
 export default function Home() {
     return (
@@ -40,6 +41,9 @@ const sublessons = [
         component: NotReacting,
         experimental: true,
     },
+    {
+        id: 5,
+        title: "Does some reactive value change unintentionally?",
+        component: Unintended,
+    },
 ]
-
-// Unintended: Does some reactive value change unintentionally?
