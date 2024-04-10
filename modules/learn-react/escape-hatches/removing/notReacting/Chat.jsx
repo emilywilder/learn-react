@@ -123,6 +123,8 @@ export function ChatRoomRender({
 
                     <Card.Description>{children}</Card.Description>
 
+                    <hr class="w-2/3 h-[2px] mx-auto my-[5px] bg-gray-100 border-0 rounded" />
+
                     {setSelected !== undefined && (
                         <Card.Description>
                             Welcome to {room.name} chat!
