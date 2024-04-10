@@ -38,6 +38,7 @@ const sublessons = [
         id: 4,
         title: "Do you want to read a value without “reacting” to its changes?",
         component: NotReacting,
+        experimental: true,
     },
 ]
 
