@@ -11,4 +11,10 @@ import Props from "./Props"
 import PropsFixedLocalValue from "./PropsFixedLocalValue"
 import FunctionPropsFixedLocalValue from "./FunctionPropsFixedLocalValue"
 
-export default function Unintended() {}
+export default function Unintended() {
+    return (
+        <div className="h-full flex flex-wrap">
+            <Object roomId={0} />
+        </div>
+    )
+}

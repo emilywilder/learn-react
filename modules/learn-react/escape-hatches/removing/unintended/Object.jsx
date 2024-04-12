@@ -1,3 +1,9 @@
+import { useEffect } from "react"
+
+import { createConnection } from "./net"
+
+const serverUrl = "https://localhost:1234"
+
 function ChatRoom({ roomId }) {
     // ...
     const options = {
@@ -12,3 +18,5 @@ function ChatRoom({ roomId }) {
     }, [options]) // ✅ All dependencies declared
     // ...
 }
+
+export default ChatRoom
