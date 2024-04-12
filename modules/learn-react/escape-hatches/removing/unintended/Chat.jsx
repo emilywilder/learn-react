@@ -103,12 +103,6 @@ export function ChatRoomRender({
 
                     <hr className="w-2/3 h-[2px] mx-auto my-[5px] bg-gray-100 border-0 rounded" />
 
-                    {setSelected !== undefined && (
-                        <Card.Description>
-                            Welcome to {room.name} chat!
-                        </Card.Description>
-                    )}
-
                     <MessageHistory
                         msgIds={msgIds}
                         findMessageById={findMessageById}

@@ -51,14 +51,9 @@ export default function Object() {
             serverUrl: serverUrl,
             roomId: selected,
         })
-        const connection = connectionRef.current[selected]
-        // since we have what we need to specify the message
-        // handling here, set the 'message' handler
-        connection.on("message", (receivedMessage) => {
+        connectionRef.current[selected].on("message", (receivedMessage) => {
             onMessage(receivedMessage)
         })
-        // create initial hello message
-        connection.message(0, "Hello!")
     }
 
     return (

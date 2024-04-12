@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react"
 
+import { findRoomById } from "./Chat"
+
 // Method for using useSyncExternalStore with globals from
 // https://javascript.plainenglish.io/usesyncexternalstore-to-manage-global-state-in-react-ac31c7191376
 
@@ -47,8 +49,9 @@ export class FakeSocket {
     serverUrl
     identifier: string = ""
     msgId: number = 0
-    callback: Function | null = null
+    callback: Function = console.debug
     connectionCount: number = 0
+    sendWelcomeMsg: boolean = true
 
     constructor(options: SocketOptions) {
         this.roomId = options.roomId
@@ -59,6 +62,15 @@ export class FakeSocket {
         addConnection(this.roomId)
         this.connectionCount += 1
         this.identifier = `${this.serverUrl}/rooms/${this.roomId}`
+        if (this.sendWelcomeMsg) {
+            const nextMsg = this.createMessage(
+                0,
+                `Welcome to ${findRoomById(this.roomId)?.name} chat!`
+            )
+            this.callback && this.callback(nextMsg)
+            this.sendWelcomeMsg = false
+        }
+
         console.log(`connected to ${this.identifier}`)
     }
 
@@ -75,15 +87,21 @@ export class FakeSocket {
         }
     }
 
+    createMessage(userId: number, msg: Object) {
+        this.msgId += 1
+        const nextMsg = {
+            id: this.msgId,
+            userId: userId,
+            roomId: this.roomId,
+            message: msg,
+        }
+        return nextMsg
+    }
+
     message(userId: number, msg: Object) {
         if (this.callback) {
             this.msgId = this.msgId + 1
-            const nextMsg = {
-                id: this.msgId,
-                userId: userId,
-                roomId: this.roomId,
-                message: msg,
-            }
+            const nextMsg = this.createMessage(userId, msg)
             this.callback(nextMsg)
         } else {
             console.debug(
