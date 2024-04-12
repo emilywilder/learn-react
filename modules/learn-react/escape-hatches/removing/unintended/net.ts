@@ -48,6 +48,7 @@ export class FakeSocket {
     roomId
     serverUrl
     identifier: string = ""
+    userId: number = 0
     msgId: number = 0
     callback: Function = console.debug
     connectionCount: number = 0
@@ -64,7 +65,7 @@ export class FakeSocket {
         this.identifier = `${this.serverUrl}/rooms/${this.roomId}`
         if (this.sendWelcomeMsg) {
             const nextMsg = this.createMessage(
-                0,
+                this.userId,
                 `Welcome to ${findRoomById(this.roomId)?.name} chat!`
             )
             this.callback && this.callback(nextMsg)
