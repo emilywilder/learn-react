@@ -7,6 +7,7 @@ const serverUrl = "https://localhost:7001"
 
 function ChatRoom({ roomId }) {
     // ...
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     const options = {
         serverUrl: serverUrl,
         roomId: roomId,
@@ -31,7 +32,8 @@ function ChatRoom({ roomId }) {
             socket={socket}
             setSelected={setSelected}
         >
-            Ipsum Lorem
+            This chat reconnects on every render since the socket options being
+            compared is an object.
         </ChatRoomRender>
     )
 }
