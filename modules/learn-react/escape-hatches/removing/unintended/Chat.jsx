@@ -48,9 +48,7 @@ export function ChatRoomRender({
     title,
     messages,
     socket,
-    isMuted,
-    setIsMuted,
-    notificationCount,
+    setSelected,
     children,
 }) {
     const getReply = useRef(replyRef)
@@ -59,16 +57,12 @@ export function ChatRoomRender({
     const roomMessages = messages.filter((m) => m.roomId === room.id)
     const msgIds = roomMessages.map((msg) => msg.id)
 
-    function addChatMessage(userId, message) {
-        socket.message(userId, message)
-    }
-
     function getApiReply() {
         setTimeout(async () => {
             const res = await fetch("/api/magicEightBallChatbot")
             const json = await res.json()
 
-            addChatMessage(0, json.text)
+            socket.message(0, json.text)
         }, 1000)
     }
 
@@ -88,17 +82,9 @@ export function ChatRoomRender({
     }
 
     function handleSubmit(text) {
-        addChatMessage(1, text)
+        socket.message(1, text)
         getReply.current = true
     }
-
-    useEffect(() => {
-        if (!(roomMessages.length > 0) && socket.callback) {
-            addChatMessage(0, "Hello!")
-        }
-    })
-
-    const [setSelected, _] = useContext(CountsContext)
 
     return (
         <div>
@@ -106,14 +92,6 @@ export function ChatRoomRender({
                 <Card.Body>
                     <Card.Title>
                         {title}
-                        {isMuted !== undefined && (
-                            <Card.Title.Control>
-                                <MuteCheckbox
-                                    checked={isMuted}
-                                    onToggle={setIsMuted}
-                                />
-                            </Card.Title.Control>
-                        )}
                         {setSelected !== undefined && (
                             <Card.Title.Control>
                                 <RoomMenu setSelected={setSelected} />
@@ -123,16 +101,11 @@ export function ChatRoomRender({
 
                     <Card.Description>{children}</Card.Description>
 
-                    <hr class="w-2/3 h-[2px] mx-auto my-[5px] bg-gray-100 border-0 rounded" />
+                    <hr className="w-2/3 h-[2px] mx-auto my-[5px] bg-gray-100 border-0 rounded" />
 
                     {setSelected !== undefined && (
                         <Card.Description>
                             Welcome to {room.name} chat!
-                            <br />
-                            You have visited this chat room {
-                                notificationCount
-                            }{" "}
-                            times.
                         </Card.Description>
                     )}
 
@@ -143,11 +116,9 @@ export function ChatRoomRender({
                     />
                     <Card.Actions>
                         <ChatForm handleSubmit={handleSubmit}>
-                            {setSelected === undefined && (
-                                <ReconnectionStatus
-                                    count={socket.connectionCount - 2} // account for <StrictMode>
-                                />
-                            )}
+                            <ReconnectionStatus
+                                count={socket.connectionCount - 2} // account for <StrictMode>
+                            />
                         </ChatForm>
                     </Card.Actions>
                 </Card.Body>

@@ -1,7 +1,5 @@
 import { useSyncExternalStore } from "react"
 
-export const serverUrl: string = "https://localhost:1234"
-
 // Method for using useSyncExternalStore with globals from
 // https://javascript.plainenglish.io/usesyncexternalstore-to-manage-global-state-in-react-ac31c7191376
 
@@ -46,19 +44,21 @@ export function useConnectionStore(roomId: number): boolean {
 
 export class FakeSocket {
     roomId
+    serverUrl
     identifier: string = ""
     msgId: number = 0
     callback: Function | null = null
     connectionCount: number = 0
 
-    constructor(roomId: number) {
-        this.roomId = roomId
+    constructor(options: SocketOptions) {
+        this.roomId = options.roomId
+        this.serverUrl = options.serverUrl
     }
 
     connect() {
         addConnection(this.roomId)
         this.connectionCount += 1
-        this.identifier = `${serverUrl}/rooms/${this.roomId}`
+        this.identifier = `${this.serverUrl}/rooms/${this.roomId}`
         console.log(`connected to ${this.identifier}`)
     }
 
@@ -95,5 +95,35 @@ export class FakeSocket {
     }
 }
 
-export const createConnection = (roomId: number): FakeSocket =>
-    new FakeSocket(roomId)
+interface SocketOptions {
+    serverUrl: string
+    roomId: number
+}
+
+interface SocketItem {
+    options: SocketOptions
+    socket: FakeSocket
+}
+
+const SOCKETS: Array<SocketItem> = []
+
+export const getSocketByOptions = (
+    options: SocketOptions
+): FakeSocket | undefined => {
+    return SOCKETS.find(
+        (s) =>
+            s.options.roomId === options.roomId &&
+            s.options.serverUrl === options.serverUrl
+    )?.socket
+}
+
+export const createConnection = (options: SocketOptions): FakeSocket => {
+    const socket = getSocketByOptions(options)
+    if (socket !== undefined) {
+        return socket
+    } else {
+        const newSocket = new FakeSocket(options)
+        SOCKETS.push({ options: options, socket: newSocket })
+        return newSocket
+    }
+}
