@@ -17,7 +17,7 @@ function ChatRoom() {
         return () => connection.disconnect()
     }, []) // ✅ All dependencies declared
     // ...
-    const [setSelected, messages] = useContext(ChatContext)
+    const [_, messages] = useContext(ChatContext)
 
     const title = "Global Object"
 
@@ -27,7 +27,6 @@ function ChatRoom() {
             title={title}
             messages={messages}
             socketOptions={options}
-            setSelected={setSelected}
         >
             This chat does not reconnect on every render since the connection
             options are declared globally and cannot be reactive.
@@ -37,13 +36,8 @@ function ChatRoom() {
 
 export default function ObjectFixedGlobal() {
     const [messages, setMessages] = useState([])
-    const [selected, setSelected] = useState(options.roomId)
     const connectionRef = useRef({})
-
-    const handleSelect = (selected) => {
-        options.roomId = selected
-        setSelected(selected)
-    }
+    const selected = options.roomId
 
     const onMessage = (receivedMessage) => {
         setMessages((msgs) => [...msgs, receivedMessage])
@@ -58,7 +52,7 @@ export default function ObjectFixedGlobal() {
     }
 
     return (
-        <ChatContext.Provider value={[handleSelect, messages]}>
+        <ChatContext.Provider value={[null, messages]}>
             <ChatRoom />
         </ChatContext.Provider>
     )
