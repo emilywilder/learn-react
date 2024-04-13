@@ -12,7 +12,6 @@ function ChatRoom({ roomId }) {
         serverUrl: serverUrl,
         roomId: roomId,
     }
-    const socket = getSocketByOptions(options)
 
     useEffect(() => {
         const connection = createConnection(options)
@@ -29,7 +28,7 @@ function ChatRoom({ roomId }) {
             roomId={roomId}
             title={title}
             messages={messages}
-            socket={socket}
+            socketOptions={options}
             setSelected={setSelected}
         >
             This chat reconnects on every render since the socket options being
@@ -49,10 +48,11 @@ export default function Object() {
 
     if (!(selected in connectionRef.current)) {
         // if we don't have a connection for this room, make one
-        connectionRef.current[selected] = createConnection({
+        const options = {
             serverUrl: serverUrl,
             roomId: selected,
-        })
+        }
+        connectionRef.current[selected] = createConnection(options)
         connectionRef.current[selected].on("message", (receivedMessage) => {
             onMessage(receivedMessage)
         })
