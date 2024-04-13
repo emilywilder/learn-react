@@ -69,17 +69,3 @@ export default function FunctionPropsFixedLocalValue() {
         </ChatContext.Provider>
     )
 }
-
-/* to be called form App
-
-<ChatRoom
-  roomId={roomId}
-  getOptions={() => {
-    return {
-      serverUrl: serverUrl,
-      roomId: roomId
-    };
-  }}
-/>
-
-*/
