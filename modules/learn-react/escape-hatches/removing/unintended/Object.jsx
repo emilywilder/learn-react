@@ -3,7 +3,7 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { createConnection } from "./net"
 import { ChatContext, ChatRoomRender } from "./Chat"
 
-const serverUrl = "https://localhost:7001"
+const serverUrl = "https://localhost:7001" // port changed from exmple
 
 function ChatRoom({ roomId }) {
     // ...
