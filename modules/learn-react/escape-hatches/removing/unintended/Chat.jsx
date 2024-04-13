@@ -1,5 +1,5 @@
-import { createRef, useContext, useEffect, useRef, useState } from "react"
-import { useConnectionStore } from "./net"
+import { createRef, useEffect, useRef, useState } from "react"
+import { getSocketByOptions, useSocketItemStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { createContext } from "react"
 import { Card } from "./Card"
@@ -39,6 +39,8 @@ export function findRoomById(roomId) {
     return chatrooms.find((r) => r.id === Number(roomId))
 }
 
+export const findRoomByName = (name) => chatrooms.find((r) => r.name === name)
+
 function findUserById(userId) {
     return users.find((x) => x.id === userId)
 }
@@ -47,7 +49,7 @@ export function ChatRoomRender({
     roomId,
     title,
     messages,
-    socket,
+    socketOptions,
     setSelected,
     children,
 }) {
@@ -56,6 +58,7 @@ export function ChatRoomRender({
     const room = findRoomById(roomId)
     const roomMessages = messages.filter((m) => m.roomId === room.id)
     const msgIds = roomMessages.map((msg) => msg.id)
+    const socket = getSocketByOptions(socketOptions)
 
     function getApiReply() {
         setTimeout(async () => {
@@ -94,7 +97,10 @@ export function ChatRoomRender({
                         {title}
                         {setSelected !== undefined && (
                             <Card.Title.Control>
-                                <RoomMenu setSelected={setSelected} />
+                                <RoomMenu
+                                    setSelected={setSelected}
+                                    socketOptions={socketOptions}
+                                />
                             </Card.Title.Control>
                         )}
                     </Card.Title>
@@ -204,8 +210,9 @@ function ChatMessage({ msgId, findMessageById, messageInGroup }) {
     )
 }
 
-function ConnectionIndicator({ roomId }) {
-    const isConnected = useConnectionStore(roomId)
+function ConnectionIndicator({ socketOptions }) {
+    const isConnected = useSocketItemStore(socketOptions)
+
     const tooltipText = isConnected ? "Connected" : "Disconnected"
     const badgeColor = isConnected ? "badge-success" : "badge-error"
 
@@ -216,7 +223,7 @@ function ConnectionIndicator({ roomId }) {
     )
 }
 
-export function RoomMenu({ setSelected }) {
+export function RoomMenu({ setSelected, socketOptions }) {
     return (
         <details className="dropdown dropdown-bottom">
             <summary className="btn w-24">Rooms</summary>
@@ -224,7 +231,12 @@ export function RoomMenu({ setSelected }) {
                 {chatrooms.map((room) => (
                     <li key={room.id}>
                         <a onClick={() => setSelected(room.id)}>
-                            <ConnectionIndicator roomId={room.id} />
+                            <ConnectionIndicator
+                                socketOptions={{
+                                    ...socketOptions,
+                                    roomId: room.id,
+                                }}
+                            />
                             <span>{room.name}</span>
                         </a>
                     </li>
