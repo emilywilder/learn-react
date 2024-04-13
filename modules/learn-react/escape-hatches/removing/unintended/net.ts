@@ -2,49 +2,105 @@ import { useSyncExternalStore } from "react"
 
 import { findRoomById } from "./Chat"
 
-// Method for using useSyncExternalStore with globals from
-// https://javascript.plainenglish.io/usesyncexternalstore-to-manage-global-state-in-react-ac31c7191376
+let nextId = 0
+let socketItems: Array<SocketItem> = []
+let listeners: Array<Function> = []
 
-let CHAT_CONNECTIONS: Array<number> = []
-const CHAT_CALLBACKS: Array<Function> = []
-
-function addConnection(roomId: number): void {
-    CHAT_CONNECTIONS = [...CHAT_CONNECTIONS, roomId]
-    notify()
+interface SocketOptions {
+    serverUrl: string
+    roomId: number
 }
 
-function removeConnection(roomId: number): void {
-    CHAT_CONNECTIONS = CHAT_CONNECTIONS.filter((id) => id !== roomId)
-    notify()
+interface SocketItem {
+    id: number
+    options: SocketOptions
+    socket: FakeSocket
 }
 
-function notify(): void {
-    CHAT_CALLBACKS.forEach((cb) => cb())
-}
-
-export function subscribe(cb: () => void): () => void {
-    CHAT_CALLBACKS.push(cb)
-    return () => {
-        const index: number = CHAT_CALLBACKS.indexOf(cb)
-        if (index > -1) {
-            CHAT_CALLBACKS.splice(index, 1)
-        }
+function emitChange(): void {
+    for (let listener of listeners) {
+        listener()
     }
 }
 
-export function useConnectionStore(roomId: number): boolean {
-    function getSnapshot(): boolean {
-        return CHAT_CONNECTIONS.includes(roomId)
-    }
-
-    return useSyncExternalStore(
-        subscribe,
-        getSnapshot, // client
-        () => true // server
+export const getSocketItemByOptions = (
+    options: SocketOptions
+): SocketItem | undefined => {
+    return socketItems.find(
+        (si) =>
+            si.options.roomId === options.roomId &&
+            si.options.serverUrl === options.serverUrl
     )
 }
 
+export const getSocketByOptions = (
+    options: SocketOptions
+): FakeSocket | undefined => {
+    // debugger
+    return getSocketItemByOptions(options)?.socket
+}
+
+const makeSocketItem = (options: SocketOptions): SocketItem => {
+    const newSocket = new FakeSocket(options)
+    return { id: nextId++, options: options, socket: newSocket }
+}
+
+export const socketItemStore = {
+    addSocketItem(socketItem: SocketItem) {
+        socketItems = [...socketItems, socketItem]
+        emitChange()
+    },
+
+    removeSocketItem(options: SocketOptions): boolean {
+        const socketItem = getSocketItemByOptions(options)
+        if (socketItem !== undefined) {
+            socketItems = socketItems.filter((si) => si.id !== socketItem.id)
+            emitChange()
+            return true
+        } else {
+            return false
+        }
+    },
+
+    subscribe(listener: Function) {
+        listeners = [...listeners, listener]
+        return () => {
+            listeners = listeners.filter((l) => l !== listener)
+        }
+    },
+
+    getSnapshot() {
+        return socketItems
+    },
+}
+
+export function useSocketItemStore(options: SocketOptions): boolean {
+    const getSnapshot = () => {
+        return getSocketItemByOptions(options)?.socket.isConnected || false
+    }
+
+    const isConnected = useSyncExternalStore(
+        socketItemStore.subscribe,
+        getSnapshot,
+        () => true
+    )
+
+    return isConnected
+}
+
+export const createConnection = (options: SocketOptions): FakeSocket => {
+    const socketItem = getSocketItemByOptions(options)
+    if (socketItem !== undefined) {
+        return socketItem.socket
+    } else {
+        const newSocketItem = makeSocketItem(options)
+        socketItemStore.addSocketItem(newSocketItem)
+        return newSocketItem.socket
+    }
+}
+
 export class FakeSocket {
+    options
     roomId
     serverUrl
     identifier: string = ""
@@ -53,14 +109,16 @@ export class FakeSocket {
     callback: Function = console.debug
     connectionCount: number = 0
     sendWelcomeMsg: boolean = true
+    isConnected = false
 
     constructor(options: SocketOptions) {
+        this.options = options
         this.roomId = options.roomId
         this.serverUrl = options.serverUrl
     }
 
     connect() {
-        addConnection(this.roomId)
+        this.isConnected = true
         this.connectionCount += 1
         this.identifier = `${this.serverUrl}/rooms/${this.roomId}`
         if (this.sendWelcomeMsg) {
@@ -71,13 +129,15 @@ export class FakeSocket {
             this.callback && this.callback(nextMsg)
             this.sendWelcomeMsg = false
         }
-
         console.log(`connected to ${this.identifier}`)
+        emitChange()
     }
 
     disconnect() {
-        removeConnection(this.roomId)
+        this.isConnected = false
+
         console.log(`disconnected from ${this.identifier}`)
+        emitChange()
     }
 
     on(event: string, cb: Function) {
@@ -111,38 +171,5 @@ export class FakeSocket {
                 )} sent without callback specified`
             )
         }
-    }
-}
-
-interface SocketOptions {
-    serverUrl: string
-    roomId: number
-}
-
-interface SocketItem {
-    options: SocketOptions
-    socket: FakeSocket
-}
-
-const SOCKETS: Array<SocketItem> = []
-
-export const getSocketByOptions = (
-    options: SocketOptions
-): FakeSocket | undefined => {
-    return SOCKETS.find(
-        (s) =>
-            s.options.roomId === options.roomId &&
-            s.options.serverUrl === options.serverUrl
-    )?.socket
-}
-
-export const createConnection = (options: SocketOptions): FakeSocket => {
-    const socket = getSocketByOptions(options)
-    if (socket !== undefined) {
-        return socket
-    } else {
-        const newSocket = new FakeSocket(options)
-        SOCKETS.push({ options: options, socket: newSocket })
-        return newSocket
     }
 }
