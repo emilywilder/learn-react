@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react"
 
-import { createConnection, getSocketByOptions } from "./net"
+import { createConnection } from "./net"
 import { ChatContext, ChatRoomRender } from "./Chat"
 
 const serverUrl = "https://localhost:7001"
