@@ -18,6 +18,7 @@ export default function Unintended() {
             <ObjectFixedGlobal />
             <ObjectFixedLocal />
             <FunctionFixedLocal />
+            <Props />
         </div>
     )
 }
