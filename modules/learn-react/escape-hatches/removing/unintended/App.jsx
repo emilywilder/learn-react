@@ -16,6 +16,7 @@ export default function Unintended() {
         <div className="h-full flex flex-wrap">
             <Object />
             <ObjectFixedGlobal />
+            <ObjectFixedLocal />
         </div>
     )
 }
