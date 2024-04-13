@@ -14,7 +14,8 @@ import FunctionPropsFixedLocalValue from "./FunctionPropsFixedLocalValue"
 export default function Unintended() {
     return (
         <div className="h-full flex flex-wrap">
-            <Object roomId={0} />
+            <Object />
+            <ObjectFixedGlobal />
         </div>
     )
 }
