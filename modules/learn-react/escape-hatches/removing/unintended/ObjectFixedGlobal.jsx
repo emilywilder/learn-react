@@ -19,7 +19,7 @@ function ChatRoom() {
     // ...
     const [setSelected, messages] = useContext(ChatContext)
 
-    const title = "ObjectFixedGlobal"
+    const title = "Global Object"
 
     return (
         <ChatRoomRender
@@ -29,7 +29,8 @@ function ChatRoom() {
             socketOptions={options}
             setSelected={setSelected}
         >
-            ObjectFixedGlobal
+            This chat does not reconnect on every render since the connection
+            options are declared globally and cannot be reactive.
         </ChatRoomRender>
     )
 }

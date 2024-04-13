@@ -24,7 +24,7 @@ function ChatRoom({ roomId }) {
     // ...
     const [setSelected, messages] = useContext(ChatContext)
 
-    const title = "FunctionFixedLocal"
+    const title = "Local Function"
 
     return (
         <ChatRoomRender
@@ -37,7 +37,8 @@ function ChatRoom({ roomId }) {
             }}
             setSelected={setSelected}
         >
-            FunctionFixedLocal
+            This chat does not reconnect since the options are returned from a
+            function in the useEffect() local namespace.
         </ChatRoomRender>
     )
 }

@@ -20,7 +20,7 @@ function ChatRoom({ getOptions }) {
     // ...
     const [setSelected, messages] = useContext(ChatContext)
 
-    const title = "FunctionPropsFixedLocalValue"
+    const title = "Function Prop to Local Objects"
 
     return (
         <ChatRoomRender
@@ -30,7 +30,10 @@ function ChatRoom({ getOptions }) {
             socketOptions={getOptions()}
             setSelected={setSelected}
         >
-            FunctionPropsFixedLocalValue
+            This chat does not reconnect on every render since its constituent
+            options parts are also defined locally in the component namespace
+            through calling the function prop, and then used to construct an
+            options object within the useEffect().
         </ChatRoomRender>
     )
 }

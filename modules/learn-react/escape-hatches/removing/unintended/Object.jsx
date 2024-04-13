@@ -21,7 +21,7 @@ function ChatRoom({ roomId }) {
     // ...
     const [setSelected, messages] = useContext(ChatContext)
 
-    const title = "Object"
+    const title = "Object Comparison"
 
     return (
         <ChatRoomRender

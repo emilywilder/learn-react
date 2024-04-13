@@ -26,7 +26,8 @@ function ChatRoom({ options }) {
             socketOptions={options}
             setSelected={setSelected}
         >
-            Props
+            This chat reconnects on every render since its options are defined
+            by a prop, and each prop is a different object.
         </ChatRoomRender>
     )
 }
