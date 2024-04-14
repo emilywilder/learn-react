@@ -6,6 +6,7 @@ import Unrelated from "./unrelated/App"
 import Calculate from "./calculate/App"
 import NotReacting from "./notReacting/App"
 import Unintended from "./unintended/App"
+import Challenge1 from "./challenge1/index"
 
 export default function Home() {
     return (
@@ -45,5 +46,29 @@ const sublessons = [
         id: 5,
         title: "Does some reactive value change unintentionally?",
         component: Unintended,
+    },
+    {
+        id: 6,
+        title: "Challenge 1 of 4: Fix a resetting interval",
+        component: Challenge1,
+        usesTailwind: false,
+    },
+    {
+        id: 7,
+        title: "Challenge 2 of 4: Fix a retriggering animation",
+        // component: Challenge2,
+        usesTailwind: false,
+    },
+    {
+        id: 8,
+        title: "Challenge 3 of 4: Fix a reconnecting chat",
+        // component: Challenge3,
+        usesTailwind: false,
+    },
+    {
+        id: 9,
+        title: "Challenge 4 of 4: Fix a reconnecting chat, again",
+        // component: Challenge4,
+        usesTailwind: false,
     },
 ]
