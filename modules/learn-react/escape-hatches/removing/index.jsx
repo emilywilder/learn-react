@@ -7,6 +7,7 @@ import Calculate from "./calculate/App"
 import NotReacting from "./notReacting/App"
 import Unintended from "./unintended/App"
 import Challenge1 from "./challenge1/index"
+import Challenge2 from "./challenge2/index"
 
 export default function Home() {
     return (
@@ -56,7 +57,7 @@ const sublessons = [
     {
         id: 7,
         title: "Challenge 2 of 4: Fix a retriggering animation",
-        // component: Challenge2,
+        component: Challenge2,
         usesTailwind: false,
     },
     {
