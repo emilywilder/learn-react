@@ -5,13 +5,19 @@ import { FadeInAnimation } from "./animation.js"
 function Welcome({ duration }) {
     const ref = useRef(null)
 
+    const startAnimation = useEffectEvent((animation) => {
+        animation.start(duration)
+    })
+
     useEffect(() => {
         const animation = new FadeInAnimation(ref.current)
-        animation.start(duration)
+        startAnimation(animation)
         return () => {
             animation.stop()
         }
-    }, [duration])
+        // eslint doesn't correctly interpret useEffectEvent()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
 
     return (
         <h1
