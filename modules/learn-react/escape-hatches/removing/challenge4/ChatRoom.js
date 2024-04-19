@@ -12,10 +12,6 @@ export default function ChatRoom({ roomId, isEncrypted, isDark }) {
         showNotification("New message: " + msg, isDark ? "dark" : "light")
     })
 
-    const setOnMessage = useEffectEvent((connection) =>
-        connection.on("message", (msg) => onMessage(msg))
-    )
-
     useEffect(() => {
         const createConnection = () => {
             const options = {
@@ -30,7 +26,7 @@ export default function ChatRoom({ roomId, isEncrypted, isDark }) {
         }
 
         const connection = createConnection()
-        setOnMessage(connection)
+        connection.on("message", (msg) => onMessage(msg))
         connection.connect()
         return () => connection.disconnect()
         // eslint doesn't correctly interpret useEffectEvent()
