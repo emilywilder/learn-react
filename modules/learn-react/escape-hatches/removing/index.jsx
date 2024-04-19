@@ -61,6 +61,7 @@ const sublessons = [
         title: "Challenge 2 of 4: Fix a retriggering animation",
         component: Challenge2,
         usesTailwind: false,
+        experimental: true,
     },
     {
         id: 8,
@@ -73,5 +74,6 @@ const sublessons = [
         title: "Challenge 4 of 4: Fix a reconnecting chat, again",
         component: Challenge4,
         usesTailwind: false,
+        experimental: true,
     },
 ]
