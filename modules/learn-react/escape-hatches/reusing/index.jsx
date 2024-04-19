@@ -1,6 +1,8 @@
 import Lesson from "@/components/Lesson"
 import ReadingLesson from "@/components/ReadingLesson"
 
+import Sharing from "./sharing/App"
+
 export default function Home() {
     return (
         <Lesson
@@ -14,7 +16,7 @@ const sublessons = [
     {
         id: 0,
         title: "Custom Hooks: Sharing logic between components",
-        // component: Sharing,
+        component: Sharing,
     },
     {
         id: 1,
