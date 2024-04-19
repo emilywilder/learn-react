@@ -10,4 +10,84 @@ export default function Home() {
     )
 }
 
-const sublessons = []
+const sublessons = [
+    {
+        id: 0,
+        title: "Custom Hooks: Sharing logic between components",
+        // component: Sharing,
+    },
+    {
+        id: 1,
+        title: "Extracting your own custom Hook from a component",
+        // component: Extracting,
+    },
+    {
+        id: 2,
+        title: "Hook names always start with use",
+        // component: HookName,
+    },
+    {
+        id: 3,
+        title: "Custom Hooks let you share stateful logic, not state itself",
+        // component: ShareLogic,
+    },
+    {
+        id: 4,
+        title: "Passing reactive values between Hooks",
+        // component: BetweenHooks,
+    },
+    {
+        id: 5,
+        title: "Passing event handlers to custom Hooks",
+        // component: EventHandlers,
+    },
+    {
+        id: 6,
+        title: "When to use custom Hooks",
+        // component: WhenToUse,
+    },
+    {
+        id: 7,
+        title: "Custom Hooks help you migrate to better patterns",
+        // component: BetterPatterns,
+    },
+    {
+        id: 8,
+        title: "There is more than one way to do it",
+        // component: MoreWays,
+    },
+    {
+        id: 9,
+        title: "Challenge 1 of 5: Extract a useCounter Hook",
+        // component: Challenge1,
+    },
+    {
+        id: 10,
+        title: "Challenge 2 of 5: Make the counter delay configurable",
+        // component: Challenge2,
+    },
+    {
+        id: 11,
+        title: "Challenge 3 of 5: Extract useInterval out of useCounter",
+        // component: Challenge3,
+    },
+    {
+        id: 12,
+        title: "Challenge 4 of 5: Fix a resetting interval",
+        // component: Challenge4,
+    },
+    {
+        id: 13,
+        title: "Challenge 5 of 5: Implement a staggering movement",
+        // component: Challenge5,
+    },
+]
+
+/*
+
+
+    
+     
+
+
+*/
