@@ -8,6 +8,7 @@ import NotReacting from "./notReacting/App"
 import Unintended from "./unintended/App"
 import Challenge1 from "./challenge1/index"
 import Challenge2 from "./challenge2/index"
+import Challenge3 from "./challenge3/index"
 
 export default function Home() {
     return (
@@ -63,7 +64,7 @@ const sublessons = [
     {
         id: 8,
         title: "Challenge 3 of 4: Fix a reconnecting chat",
-        // component: Challenge3,
+        component: Challenge3,
         usesTailwind: false,
     },
     {
