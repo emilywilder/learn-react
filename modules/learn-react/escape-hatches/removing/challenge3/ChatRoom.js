@@ -1,8 +1,7 @@
 import { useEffect } from "react"
 import { createConnection } from "./chat.js"
 
-export default function ChatRoom({ options }) {
-    const { serverUrl, roomId } = options
+export default function ChatRoom({ serverUrl, roomId }) {
     useEffect(() => {
         const connection = createConnection({
             serverUrl: serverUrl,
@@ -12,5 +11,5 @@ export default function ChatRoom({ options }) {
         return () => connection.disconnect()
     }, [serverUrl, roomId])
 
-    return <h1>Welcome to the {options.roomId} room!</h1>
+    return <h1>Welcome to the {roomId} room!</h1>
 }
