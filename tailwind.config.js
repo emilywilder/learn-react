@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 
-const { scopedPreflightStyles } = require("tailwindcss-scoped-preflight")
+import {
+    scopedPreflightStyles,
+    isolateOutsideOfContainer,
+} from "tailwindcss-scoped-preflight"
 
 module.exports = {
     content: [
@@ -25,8 +28,9 @@ module.exports = {
     plugins: [
         require("daisyui"),
         scopedPreflightStyles({
-            cssSelector: ".notailwind", // or .notailwind or even [data-tailwind=false] - any valid CSS selector of your choice
-            mode: "except matched",
+            isolationStrategy: isolateOutsideOfContainer(".notailwind"), // update from v2 to v3 syntax
+            // cssSelector: ".notailwind", // or .notailwind or even [data-tailwind=false] - any valid CSS selector of your choice
+            // mode: "except matched",
         }),
         // require('@tailwindcss/forms')
     ],
