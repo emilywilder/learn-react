@@ -2,7 +2,7 @@ import { useRouter } from "next/router"
 
 import { useState } from "react"
 
-import { HiOutlineHome } from "react-icons/hi2"
+import { TbHome } from "react-icons/tb"
 import { MdErrorOutline } from "react-icons/md"
 import { RxHamburgerMenu } from "react-icons/rx"
 import { LuBook } from "react-icons/lu"
@@ -84,7 +84,7 @@ function HomeButton() {
             className="btn btn-ghost btn-square"
             onClick={() => handleHomeClick()}
         >
-            <HiOutlineHome className="h-5 w-5" />
+            <TbHome className="size-5" />
         </button>
     )
 }
