@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import toast from "react-hot-toast"
 
+import Button from "./Button"
+
 export default function SaveButton() {
     const [isOnline, setIsOnline] = useState(true)
     useEffect(() => {
@@ -24,8 +26,9 @@ export default function SaveButton() {
     }
 
     return (
-        <button disabled={!isOnline} onClick={handleSaveClick}>
+        // use <Button> rather than <button> NOT IN EXAMPLE
+        <Button disabled={!isOnline} onClick={handleSaveClick}>
             {isOnline ? "Save progress" : "Reconnecting..."}
-        </button>
+        </Button>
     )
 }
