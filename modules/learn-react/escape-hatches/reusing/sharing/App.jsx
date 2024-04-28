@@ -14,7 +14,7 @@ export default function Sharing() {
                 <Card.Body>
                     <Card.Title>Status Bar</Card.Title>
                     <Card.Description>
-                        This example displays the online status
+                        This example displays your online status
                     </Card.Description>
                     <Card.Actions>
                         <StatusBar />
@@ -25,7 +25,8 @@ export default function Sharing() {
                 <Card.Body>
                     <Card.Title>Save Button</Card.Title>
                     <Card.Description>
-                        This example shows a dynamic button to save progress
+                        This example shows a button to save progress dynamic to
+                        your online status
                     </Card.Description>
                     <Card.Actions>
                         <SaveButton />
@@ -36,8 +37,8 @@ export default function Sharing() {
                 <Card.Body>
                     <Card.Title>Save Button and Status Bar</Card.Title>
                     <Card.Description>
-                        This example shows both a dynamic save button and online
-                        status
+                        This example shows both a dynamic save button and your
+                        online status
                     </Card.Description>
                     <Card.Actions>
                         <BarAndButton />
