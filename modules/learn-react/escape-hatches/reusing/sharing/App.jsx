@@ -1,3 +1,5 @@
+import { Toaster } from "react-hot-toast"
+
 import StatusBar from "./StatusBar"
 import SaveButton from "./SaveButton"
 import BarAndButton from "./BarAndButton"
@@ -7,6 +9,7 @@ import { Card } from "./Card"
 export default function Sharing() {
     return (
         <div className="flex flex-wrap">
+            <Toaster toastOptions={{ position: "top-right" }} />
             <Card>
                 <Card.Body>
                     <Card.Title>Status Bar</Card.Title>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import toast from "react-hot-toast"
 
 export default function SaveButton() {
     const [isOnline, setIsOnline] = useState(true)
@@ -19,6 +20,7 @@ export default function SaveButton() {
 
     function handleSaveClick() {
         console.log("✅ Progress saved")
+        toast("✅ Progress saved") // not in example
     }
 
     return (

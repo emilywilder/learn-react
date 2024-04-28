@@ -1,3 +1,4 @@
+import toast from "react-hot-toast"
 import { useOnlineStatus } from "./useOnlineStatus.js"
 
 function StatusBar() {
@@ -10,6 +11,7 @@ function SaveButton() {
 
     function handleSaveClick() {
         console.log("✅ Progress saved")
+        toast("✅ Progress saved") // not in example
     }
 
     return (
