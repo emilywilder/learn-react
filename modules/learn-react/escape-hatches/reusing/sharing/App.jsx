@@ -8,43 +8,49 @@ import { Card } from "./Card"
 
 export default function Sharing() {
     return (
-        <div className="flex flex-wrap">
-            <Toaster toastOptions={{ position: "top-right" }} />
-            <Card>
-                <Card.Body>
-                    <Card.Title>Status Bar</Card.Title>
-                    <Card.Description>
-                        This example displays your online status
-                    </Card.Description>
-                    <Card.Actions>
-                        <StatusBar />
-                    </Card.Actions>
-                </Card.Body>
-            </Card>
-            <Card>
-                <Card.Body>
-                    <Card.Title>Save Button</Card.Title>
-                    <Card.Description>
-                        This example shows a button to save progress dynamic to
-                        your online status
-                    </Card.Description>
-                    <Card.Action>
-                        <SaveButton />
-                    </Card.Action>
-                </Card.Body>
-            </Card>
-            <Card>
-                <Card.Body>
-                    <Card.Title>Save Button and Status Bar</Card.Title>
-                    <Card.Description>
-                        This example shows both a dynamic save button and your
-                        online status
-                    </Card.Description>
-                    <Card.Actions>
-                        <BarAndButton />
-                    </Card.Actions>
-                </Card.Body>
-            </Card>
-        </div>
+        <>
+            <div className="p-12 text-2xl text-center justify-center">
+                For these examples, turn your Internet on or off to allow the
+                components to respond to your online status.
+            </div>
+            <div className="flex flex-wrap">
+                <Toaster toastOptions={{ position: "top-right" }} />
+                <Card>
+                    <Card.Body>
+                        <Card.Title>Status Bar</Card.Title>
+                        <Card.Description>
+                            This example displays your online status
+                        </Card.Description>
+                        <Card.Actions>
+                            <StatusBar />
+                        </Card.Actions>
+                    </Card.Body>
+                </Card>
+                <Card>
+                    <Card.Body>
+                        <Card.Title>Save Button</Card.Title>
+                        <Card.Description>
+                            This example shows a button to save progress dynamic
+                            to your online status
+                        </Card.Description>
+                        <Card.Action>
+                            <SaveButton />
+                        </Card.Action>
+                    </Card.Body>
+                </Card>
+                <Card>
+                    <Card.Body>
+                        <Card.Title>Save Button and Status Bar</Card.Title>
+                        <Card.Description>
+                            This example shows both a dynamic save button and
+                            your online status
+                        </Card.Description>
+                        <Card.Actions>
+                            <BarAndButton />
+                        </Card.Actions>
+                    </Card.Body>
+                </Card>
+            </div>
+        </>
     )
 }
