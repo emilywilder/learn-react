@@ -26,8 +26,8 @@ function SaveButton() {
 export default function App() {
     return (
         <>
-            <SaveButton />
             <StatusBar />
+            <SaveButton />
         </>
     )
 }
