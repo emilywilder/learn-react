@@ -21,7 +21,8 @@ const sublessons = [
     {
         id: 2,
         title: "Hook names always start with use",
-        // component: HookName,
+        component: ReadingLesson,
+        url: "https://react.dev/learn/reusing-logic-with-custom-hooks#hook-names-always-start-with-use",
     },
     {
         id: 3,
