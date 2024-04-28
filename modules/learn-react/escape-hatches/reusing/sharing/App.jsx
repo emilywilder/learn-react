@@ -28,9 +28,9 @@ export default function Sharing() {
                         This example shows a button to save progress dynamic to
                         your online status
                     </Card.Description>
-                    <Card.Actions>
+                    <Card.Action>
                         <SaveButton />
-                    </Card.Actions>
+                    </Card.Action>
                 </Card.Body>
             </Card>
             <Card>
