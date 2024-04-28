@@ -2,7 +2,7 @@ import { Toaster } from "react-hot-toast"
 
 import StatusBar from "./StatusBar"
 import SaveButton from "./SaveButton"
-import BarAndButton from "./BarAndButton"
+import CustomHook from "./CustomHook"
 
 import { Card } from "./Card"
 
@@ -43,13 +43,13 @@ export default function Sharing() {
                 </Card>
                 <Card>
                     <Card.Body>
-                        <Card.Title>Save Button and Status Bar</Card.Title>
+                        <Card.Title>Using a Custom Hook</Card.Title>
                         <Card.Description>
                             This example shows both a dynamic save button and
-                            your online status
+                            your online status utilizng a custom hook
                         </Card.Description>
                         <Card.Actions>
-                            <BarAndButton />
+                            <CustomHook />
                         </Card.Actions>
                     </Card.Body>
                 </Card>
