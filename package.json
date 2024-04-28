@@ -26,7 +26,6 @@
         "html-loader": "^5.0.0",
         "miragejs": "^0.1.48",
         "next": "^14.2.3",
-        "node": "^20.0.0",
         "npm-check-updates": "^16.14.20",
         "openai": "^4.38.5",
         "postcss": "^8.4.38",
