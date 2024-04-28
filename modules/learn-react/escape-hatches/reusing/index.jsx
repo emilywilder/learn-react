@@ -19,11 +19,6 @@ const sublessons = [
         component: Sharing,
     },
     {
-        id: 1,
-        title: "Extracting your own custom Hook from a component",
-        // component: Extracting,
-    },
-    {
         id: 2,
         title: "Hook names always start with use",
         // component: HookName,
