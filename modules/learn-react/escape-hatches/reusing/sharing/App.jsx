@@ -14,7 +14,10 @@ export default function Sharing() {
                 components to respond to your online status.
             </div>
             <div className="flex flex-wrap">
-                <Toaster toastOptions={{ position: "top-right" }} />
+                <Toaster
+                    toastOptions={{ position: "top-right" }}
+                    containerStyle={{ top: 70 }}
+                />
                 <Card>
                     <Card.Body>
                         <Card.Title>Status Bar</Card.Title>
