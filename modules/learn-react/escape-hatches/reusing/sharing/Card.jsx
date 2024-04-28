@@ -32,7 +32,11 @@ Card.Body = function CardBody({ children }) {
 }
 
 Card.Actions = function CardActions({ children }) {
-    return <div className="card-actions justify-between">{children}</div>
+    return (
+        <div className="card-actions justify-between items-center">
+            {children}
+        </div>
+    )
 }
 
 Card.Action = function CardAction({ children }) {
