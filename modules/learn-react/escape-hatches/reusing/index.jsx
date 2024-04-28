@@ -2,6 +2,7 @@ import Lesson from "@/components/Lesson"
 import ReadingLesson from "@/components/ReadingLesson"
 
 import Sharing from "./sharing/App"
+import ShareLogic from "./shareLogic/App"
 
 export default function Home() {
     return (
@@ -27,7 +28,7 @@ const sublessons = [
     {
         id: 3,
         title: "Custom Hooks let you share stateful logic, not state itself",
-        // component: ShareLogic,
+        component: ShareLogic,
     },
     {
         id: 4,
