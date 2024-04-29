@@ -1,22 +1,16 @@
-import { useContext, useEffect, useRef, useState } from "react"
+import { useContext, useRef, useState } from "react"
 
 import { createConnection } from "./net"
 import { ChatContext, ChatRoomRender } from "./Chat"
+import { useChatRoom } from "./useChatRoom"
 
-const serverUrl = "https://localhost:7000"
+const localhost7000 = "https://localhost:7000"
 
 function ChatRoom({ roomId }) {
     const [setSelected, messages] = useContext(ChatContext)
+    const [serverUrl, setServerUrl] = useState(localhost7000)
 
-    useEffect(() => {
-        const options = {
-            serverUrl: serverUrl,
-            roomId: roomId,
-        }
-        const connection = createConnection(options)
-        connection.connect()
-        return () => connection.disconnect()
-    }, [roomId])
+    useChatRoom({ serverUrl: serverUrl, roomId: roomId })
 
     const title = "Custom Hook"
 
@@ -45,7 +39,7 @@ export default function ChatWindow() {
     if (!(selected in connectionRef.current)) {
         // if we don't have a connection for this room, make one
         const options = {
-            serverUrl: serverUrl,
+            serverUrl: localhost7000,
             roomId: selected,
         }
         connectionRef.current[selected] = createConnection(options)
