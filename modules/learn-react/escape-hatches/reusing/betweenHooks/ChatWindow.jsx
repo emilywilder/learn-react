@@ -3,10 +3,10 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { createConnection } from "./net"
 import { ChatContext, ChatRoomRender } from "./Chat"
 
-const serverUrl = "https://localhost:7003" // port changed from exmple
+const serverUrl = "https://localhost:7000"
 
 function ChatRoom({ roomId }) {
-    const [message, setMessage] = useState("")
+    const [setSelected, messages] = useContext(ChatContext)
 
     useEffect(() => {
         const options = {
@@ -16,11 +16,9 @@ function ChatRoom({ roomId }) {
         const connection = createConnection(options)
         connection.connect()
         return () => connection.disconnect()
-    }, [roomId]) // ✅ All dependencies declared
-    // ...
-    const [setSelected, messages] = useContext(ChatContext)
+    }, [roomId])
 
-    const title = "Local Object"
+    const title = "Custom Hook"
 
     return (
         <ChatRoomRender
@@ -33,8 +31,8 @@ function ChatRoom({ roomId }) {
             }}
             setSelected={setSelected}
         >
-            This chat does not reconnect since its options are defined local to
-            the useEffect() namespace.
+            This component uses a custom hook to define the chat room
+            functionality.
         </ChatRoomRender>
     )
 }
@@ -44,10 +42,6 @@ export default function ChatWindow() {
     const [selected, setSelected] = useState(0)
     const connectionRef = useRef({})
 
-    const onMessage = (receivedMessage) => {
-        setMessages((msgs) => [...msgs, receivedMessage])
-    }
-
     if (!(selected in connectionRef.current)) {
         // if we don't have a connection for this room, make one
         const options = {
@@ -56,7 +50,7 @@ export default function ChatWindow() {
         }
         connectionRef.current[selected] = createConnection(options)
         connectionRef.current[selected].on("message", (receivedMessage) => {
-            onMessage(receivedMessage)
+            setMessages((msgs) => [...msgs, receivedMessage])
         })
     }
 
