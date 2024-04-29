@@ -1,10 +1,10 @@
-import Repetative from "./Repetative"
+import Repetitive from "./Repetitive"
 import Hook from "./Hook"
 
 export default function ShareLogic() {
     return (
         <>
-            <Repetative />
+            <Repetitive />
             <Hook />
         </>
     )
