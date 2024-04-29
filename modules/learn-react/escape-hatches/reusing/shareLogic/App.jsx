@@ -4,7 +4,7 @@ import { Card } from "./Card"
 
 export default function ShareLogic() {
     return (
-        <div>
+        <div className="m-4 flex flex-wrap">
             <Card>
                 <Card.Body>
                     <Card.Title>Repetitive</Card.Title>

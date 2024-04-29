@@ -16,7 +16,7 @@ export default function Form() {
                 Last name:
                 <input {...lastNameProps} className="input input-bordered" />
             </label>
-            <p>
+            <p className="mt-3">
                 <b>
                     Good morning, {firstNameProps.value} {lastNameProps.value}.
                 </b>

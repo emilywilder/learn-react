@@ -32,7 +32,7 @@ export default function Form() {
                     className="input input-bordered"
                 />
             </label>
-            <p>
+            <p className="mt-2">
                 <b>
                     Good morning, {firstName} {lastName}.
                 </b>

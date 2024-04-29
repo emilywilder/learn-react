@@ -1,6 +1,6 @@
 export function Card({ children }) {
     return (
-        <div className="card bg-base-100 shadow-xl  m-4 hover:ring-1 ring-blue">
+        <div className="card bg-base-100 shadow-xl max-w-lg m-4 hover:ring-1 ring-blue">
             {children}
         </div>
     )
