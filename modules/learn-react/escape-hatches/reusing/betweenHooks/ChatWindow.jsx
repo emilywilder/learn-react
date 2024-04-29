@@ -4,13 +4,13 @@ import { createConnection } from "./net"
 import { ChatContext, ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
 
-const localhost7000 = "https://localhost:7000"
+const serverUrl = "https://localhost:7000"
 
 function ChatRoom({ roomId }) {
     const [setSelected, messages] = useContext(ChatContext)
-    const [serverUrl, setServerUrl] = useState(localhost7000)
+    const serverUrlRef = useRef(serverUrl)
 
-    useChatRoom({ serverUrl: serverUrl, roomId: roomId })
+    useChatRoom({ serverUrl: serverUrlRef.current, roomId: roomId })
 
     const title = "Custom Hook"
 
@@ -20,7 +20,7 @@ function ChatRoom({ roomId }) {
             title={title}
             messages={messages}
             socketOptions={{
-                serverUrl: serverUrl,
+                serverUrl: serverUrlRef.current,
                 roomId: roomId,
             }}
             setSelected={setSelected}
@@ -39,7 +39,7 @@ export default function ChatWindow() {
     if (!(selected in connectionRef.current)) {
         // if we don't have a connection for this room, make one
         const options = {
-            serverUrl: localhost7000,
+            serverUrl: serverUrl,
             roomId: selected,
         }
         connectionRef.current[selected] = createConnection(options)
