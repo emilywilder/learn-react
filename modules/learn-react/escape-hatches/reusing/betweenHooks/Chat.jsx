@@ -96,13 +96,13 @@ export function ChatRoomRender({
                         findMessageById={findMessageById}
                         messageInGroup={messageInGroup}
                     />
-                    <Card.Actions>
+                    <Card.Action>
                         {socket ? (
-                            <ChatForm handleSubmit={handleSubmit}></ChatForm>
+                            <ChatForm handleSubmit={handleSubmit} />
                         ) : (
                             <p>Loading...</p>
                         )}
-                    </Card.Actions>
+                    </Card.Action>
                 </Card.Body>
             </Card>
         </div>
@@ -136,9 +136,9 @@ function ChatForm({ handleSubmit, children }) {
     }
 
     return (
-        <form className="space-y-4" onSubmit={(e) => handleClick(e)}>
+        <form className="w-full space-y-4 " onSubmit={(e) => handleClick(e)}>
             <input
-                className="input input-bordered"
+                className="w-full input input-bordered"
                 placeholder="Type here..."
                 value={text}
                 onChange={(e) => setText(e.target.value)}
