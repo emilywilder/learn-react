@@ -1,28 +1,42 @@
-import { useState } from 'react';
+import { useState } from "react"
+
+// examples did not have any tailwind styling
 
 export default function Form() {
-    const [firstName, setFirstName] = useState('Mary');
-    const [lastName, setLastName] = useState('Poppins');
+    const [firstName, setFirstName] = useState("Mary")
+    const [lastName, setLastName] = useState("Poppins")
 
     function handleFirstNameChange(e) {
-        setFirstName(e.target.value);
+        setFirstName(e.target.value)
     }
 
     function handleLastNameChange(e) {
-        setLastName(e.target.value);
+        setLastName(e.target.value)
     }
 
     return (
         <>
-            <label>
+            <label className="label">
                 First name:
-                <input value={firstName} onChange={handleFirstNameChange} />
+                <input
+                    value={firstName}
+                    onChange={handleFirstNameChange}
+                    className="input input-bordered"
+                />
             </label>
-            <label>
+            <label className="label">
                 Last name:
-                <input value={lastName} onChange={handleLastNameChange} />
+                <input
+                    value={lastName}
+                    onChange={handleLastNameChange}
+                    className="input input-bordered"
+                />
             </label>
-            <p><b>Good morning, {firstName} {lastName}.</b></p>
+            <p>
+                <b>
+                    Good morning, {firstName} {lastName}.
+                </b>
+            </p>
         </>
-    );
+    )
 }

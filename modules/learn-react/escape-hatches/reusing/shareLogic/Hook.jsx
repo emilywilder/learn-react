@@ -1,20 +1,26 @@
-import { useFormInput } from './useFormInput.js';
+import { useFormInput } from "./useFormInput.js"
+
+// examples did not have any tailwind styling
 
 export default function Form() {
-    const firstNameProps = useFormInput('Mary');
-    const lastNameProps = useFormInput('Poppins');
+    const firstNameProps = useFormInput("Mary")
+    const lastNameProps = useFormInput("Poppins")
 
     return (
         <>
-            <label>
+            <label className="label">
                 First name:
-                <input {...firstNameProps} />
+                <input {...firstNameProps} className="input input-bordered" />
             </label>
-            <label>
+            <label className="label">
                 Last name:
-                <input {...lastNameProps} />
+                <input {...lastNameProps} className="input input-bordered" />
             </label>
-            <p><b>Good morning, {firstNameProps.value} {lastNameProps.value}.</b></p>
+            <p>
+                <b>
+                    Good morning, {firstNameProps.value} {lastNameProps.value}.
+                </b>
+            </p>
         </>
-    );
+    )
 }
