@@ -4,8 +4,8 @@ import Hook from "./Hook"
 export default function ShareLogic() {
     return (
         <>
-        <Repetative />
-        <Hook />
+            <Repetative />
+            <Hook />
         </>
     )
 }
