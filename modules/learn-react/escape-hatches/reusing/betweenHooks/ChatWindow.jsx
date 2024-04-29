@@ -1,16 +1,17 @@
-import { useContext, useRef, useState } from "react"
-
-import { createConnection } from "./net"
-import { ChatContext, ChatRoomRender } from "./Chat"
+import { useRef, useState } from "react"
+import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
 
 const serverUrl = "https://localhost:7000"
 
-function ChatRoom({ roomId }) {
-    const [setSelected, messages] = useContext(ChatContext)
+function ChatRoom({ roomId, setSelected, messages, setMessages }) {
     const serverUrlRef = useRef(serverUrl)
 
-    useChatRoom({ serverUrl: serverUrlRef.current, roomId: roomId })
+    const connection = useChatRoom({
+        serverUrl: serverUrlRef.current,
+        roomId: roomId,
+        setMessages: setMessages,
+    })
 
     const title = "Custom Hook"
 
@@ -19,6 +20,7 @@ function ChatRoom({ roomId }) {
             roomId={roomId}
             title={title}
             messages={messages}
+            socket={connection}
             socketOptions={{
                 serverUrl: serverUrlRef.current,
                 roomId: roomId,
@@ -34,23 +36,13 @@ function ChatRoom({ roomId }) {
 export default function ChatWindow() {
     const [messages, setMessages] = useState([])
     const [selected, setSelected] = useState(0)
-    const connectionRef = useRef({})
-
-    if (!(selected in connectionRef.current)) {
-        // if we don't have a connection for this room, make one
-        const options = {
-            serverUrl: serverUrl,
-            roomId: selected,
-        }
-        connectionRef.current[selected] = createConnection(options)
-        connectionRef.current[selected].on("message", (receivedMessage) => {
-            setMessages((msgs) => [...msgs, receivedMessage])
-        })
-    }
 
     return (
-        <ChatContext.Provider value={[setSelected, messages]}>
-            <ChatRoom roomId={selected} />
-        </ChatContext.Provider>
+        <ChatRoom
+            roomId={selected}
+            setSelected={setSelected}
+            messages={messages}
+            setMessages={setMessages}
+        />
     )
 }

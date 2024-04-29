@@ -1,9 +1,8 @@
 import { createContext, createRef, useEffect, useRef, useState } from "react"
-import { getSocketByOptions, useSocketItemStore } from "./net"
+import { useSocketItemStore } from "./net"
 import { ChatBubble } from "react-daisyui"
 import { Card } from "./Card"
 
-export const ChatContext = createContext()
 export const SfxContext = createContext(true)
 export const CountsContext = createContext([])
 const replyRef = createRef(false)
@@ -33,16 +32,15 @@ export function ChatRoomRender({
     roomId,
     title,
     messages,
-    socketOptions,
+    socket,
     setSelected,
     children,
 }) {
     const getReply = useRef(replyRef)
-
     const room = findRoomById(roomId)
     const roomMessages = messages.filter((m) => m.roomId === room.id)
     const msgIds = roomMessages.map((msg) => msg.id)
-    const socket = getSocketByOptions(socketOptions)
+    const socketOptions = { serverUrl: socket.serverUrl, roomId: roomId }
 
     function getApiReply() {
         setTimeout(async () => {
@@ -99,7 +97,11 @@ export function ChatRoomRender({
                         messageInGroup={messageInGroup}
                     />
                     <Card.Actions>
-                        <ChatForm handleSubmit={handleSubmit}></ChatForm>
+                        {socket ? (
+                            <ChatForm handleSubmit={handleSubmit}></ChatForm>
+                        ) : (
+                            <p>Loading...</p>
+                        )}
                     </Card.Actions>
                 </Card.Body>
             </Card>

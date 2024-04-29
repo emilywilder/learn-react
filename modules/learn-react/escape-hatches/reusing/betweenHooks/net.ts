@@ -121,14 +121,6 @@ export class FakeSocket {
         this.isConnected = true
         this.connectionCount += 1
         this.identifier = `${this.serverUrl}/rooms/${this.roomId}`
-        if (this.sendWelcomeMsg) {
-            const nextMsg = this.createMessage(
-                this.userId,
-                `Welcome to ${findRoomById(this.roomId)?.name} chat!`
-            )
-            this.callback && this.callback(nextMsg)
-            this.sendWelcomeMsg = false
-        }
         console.log(`connected to ${this.identifier}`)
         emitChange()
     }
@@ -144,7 +136,19 @@ export class FakeSocket {
         switch (event) {
             case "message": {
                 this.callback = cb
+                this.greet()
             }
+        }
+    }
+
+    greet() {
+        if (this.sendWelcomeMsg) {
+            const nextMsg = this.createMessage(
+                this.userId,
+                `Welcome to ${findRoomById(this.roomId)?.name} chat!`
+            )
+            this.callback(nextMsg)
+            this.sendWelcomeMsg = false
         }
     }
 
