@@ -3,6 +3,7 @@ import ReadingLesson from "@/components/ReadingLesson"
 
 import Sharing from "./sharing/App"
 import ShareLogic from "./shareLogic/App"
+import BetweenHooks from "./betweenHooks/App"
 
 export default function Home() {
     return (
@@ -33,7 +34,7 @@ const sublessons = [
     {
         id: 4,
         title: "Passing reactive values between Hooks",
-        // component: BetweenHooks,
+        component: BetweenHooks,
     },
     {
         id: 5,
