@@ -1,28 +1,12 @@
-import { createRef, useEffect, useRef, useState } from "react"
+import { createContext, createRef, useEffect, useRef, useState } from "react"
 import { getSocketByOptions, useSocketItemStore } from "./net"
 import { ChatBubble } from "react-daisyui"
-import { createContext } from "react"
 import { Card } from "./Card"
-import { VolumeOn, VolumeOff } from "@/components/svg"
 
 export const ChatContext = createContext()
-export const SfxContext = createContext()
+export const SfxContext = createContext(true)
 export const CountsContext = createContext([])
 const replyRef = createRef(false)
-
-function MuteCheckbox({ checked, onToggle }) {
-    return (
-        <label className="swap swap-rotate">
-            <input type="checkbox" onChange={(e) => onToggle(!checked)} />
-            <div className="swap-off">
-                <VolumeOn />
-            </div>
-            <div className="swap-on">
-                <VolumeOff />
-            </div>
-        </label>
-    )
-}
 
 export const chatrooms = [
     { id: 0, name: "General" },
@@ -115,11 +99,7 @@ export function ChatRoomRender({
                         messageInGroup={messageInGroup}
                     />
                     <Card.Actions>
-                        <ChatForm handleSubmit={handleSubmit}>
-                            <ReconnectionStatus
-                                count={socket.connectionCount - 2} // account for <StrictMode>
-                            />
-                        </ChatForm>
+                        <ChatForm handleSubmit={handleSubmit}></ChatForm>
                     </Card.Actions>
                 </Card.Body>
             </Card>
@@ -152,6 +132,7 @@ function ChatForm({ handleSubmit, children }) {
         setText("")
         handleSubmit(text)
     }
+
     return (
         <form className="space-y-4" onSubmit={(e) => handleClick(e)}>
             <input
