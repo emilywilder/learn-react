@@ -1,17 +1,10 @@
-import React, {
-    MutableRefObject,
-    ReactNode,
-    useEffect,
-    useRef,
-    useState,
-} from "react"
+import React, { MutableRefObject, useEffect, useRef, useState } from "react"
 import {
     FakeSocket,
     messageType,
     SocketOptions,
     useSocketItemStore,
 } from "./net"
-import { ChatBubble } from "react-daisyui"
 import { Card } from "./Card"
 
 export const chatrooms = [
@@ -39,7 +32,6 @@ type ChatRoomRenderProps = {
     messages: Array<messageType>
     socket: FakeSocket
     setSelected: Function
-    children: ReactNode
 }
 
 export function ChatRoomRender({
@@ -48,7 +40,6 @@ export function ChatRoomRender({
     messages,
     socket,
     setSelected,
-    children,
 }: ChatRoomRenderProps): React.ReactNode {
     const getReply: MutableRefObject<boolean> = useRef(false)
     const roomMessages: Array<messageType> = messages.filter(
@@ -210,25 +201,20 @@ function ChatMessage({
 
     return (
         <>
-            {message ? (
-                <ChatBubble end={!fromChatbot}>
-                    {!isInGroup && (
-                        <ChatBubble.Header>{user?.name}</ChatBubble.Header>
-                    )}
-                    <ChatBubble.Message
-                        color={fromChatbot ? "neutral" : "primary"}
-                    >
-                        {message.message}
-                    </ChatBubble.Message>
-                </ChatBubble>
-            ) : (
-                <ChatBubble>
-                    <ChatBubble.Header>System</ChatBubble.Header>
-                    <ChatBubble.Message color="secondary">
-                        Message processing error
-                    </ChatBubble.Message>
-                </ChatBubble>
-            )}
+            <div
+                className={`chat ${message ? (fromChatbot ? "chat-start" : "chat-end") : "chat-start"}`}
+            >
+                {!isInGroup && (
+                    <div className="chat-header">
+                        {user ? user.name : "System"}
+                    </div>
+                )}
+                <div
+                    className={`chat-bubble ${message ? !fromChatbot && "chat-bubble-primary text-white" : "chat-bubble-error text-white"}`}
+                >
+                    {message ? message.message : "Message processing error"}
+                </div>
+            </div>
         </>
     )
 }
