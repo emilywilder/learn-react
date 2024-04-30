@@ -132,7 +132,13 @@ export function ChatRoomRender({
     )
 }
 
-function ChatForm({ handleSubmit }: { handleSubmit: Function }) {
+function ChatForm({
+    handleSubmit,
+    children,
+}: {
+    handleSubmit: Function
+    children?: React.ReactNode
+}) {
     const [text, setText] = useState("")
 
     function handleClick(event: React.SyntheticEvent) {
@@ -151,6 +157,7 @@ function ChatForm({ handleSubmit }: { handleSubmit: Function }) {
                 required
             />
             <div className="flex justify-between items-center">
+                <div className="order-first">{children}</div>
                 <div className="order-last">
                     <button type="submit" className="btn">
                         Send
