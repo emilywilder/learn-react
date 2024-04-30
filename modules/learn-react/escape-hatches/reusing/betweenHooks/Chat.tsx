@@ -14,9 +14,6 @@ import {
 import { ChatBubble } from "react-daisyui"
 import { Card } from "./Card"
 
-// export const SfxContext = createContext(true)
-// const replyRef = createRef()
-
 export const chatrooms = [
     { id: 0, name: "General" },
     { id: 1, name: "Travel" },
