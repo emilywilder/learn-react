@@ -26,7 +26,7 @@ function ChatRoom({
         setMessages: setMessages,
     })
 
-    const title: string = "Custom Hook"
+    const title: string = "Chatroom"
 
     return (
         <ChatRoomRender

@@ -107,10 +107,6 @@ export function ChatRoomRender({
                         )}
                     </Card.Title>
 
-                    <Card.Description>{children}</Card.Description>
-
-                    <hr className="w-2/3 h-[2px] mx-auto my-[5px] bg-gray-100 border-0 rounded" />
-
                     <MessageHistory
                         msgIds={msgIds}
                         findMessageById={findMessageById}
@@ -184,7 +180,7 @@ function MessageHistory({
     }, [scrollRef, msgIds])
 
     return (
-        <div className="max-h-40 overflow-auto">
+        <div className="max-h-60 overflow-auto">
             {msgIds.map((msgId) => (
                 <ChatMessage
                     key={msgId}
@@ -210,20 +206,25 @@ function ChatMessage({
     const message = findMessageById(msgId)
     const user = message ? findUserById(message.userId) : undefined
     const isInGroup = message ? messageInGroup(message.id) : undefined
+    const fromChatbot = user?.id === 0
 
     return (
         <>
             {message ? (
-                <ChatBubble end={user?.id !== 0}>
+                <ChatBubble end={!fromChatbot}>
                     {!isInGroup && (
                         <ChatBubble.Header>{user?.name}</ChatBubble.Header>
                     )}
-                    <ChatBubble.Message>{message.message}</ChatBubble.Message>
+                    <ChatBubble.Message
+                        color={fromChatbot ? "neutral" : "primary"}
+                    >
+                        {message.message}
+                    </ChatBubble.Message>
                 </ChatBubble>
             ) : (
                 <ChatBubble>
                     <ChatBubble.Header>System</ChatBubble.Header>
-                    <ChatBubble.Message>
+                    <ChatBubble.Message color="secondary">
                         Message processing error
                     </ChatBubble.Message>
                 </ChatBubble>
