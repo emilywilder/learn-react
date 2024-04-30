@@ -1,7 +1,9 @@
 import React, { MutableRefObject, useEffect, useRef, useState } from "react"
 import {
     FakeSocket,
+    getServerByUrl,
     messageType,
+    servers,
     SocketOptions,
     useSocketItemStore,
 } from "./net"
@@ -28,22 +30,24 @@ function findUserById(userId: number) {
 
 type ChatRoomRenderProps = {
     roomId: number
-    title: string
     messages: Array<messageType>
     socket: FakeSocket
-    setSelected: Function
+    setRoomId: Function
+    setServerUrl: Function
 }
 
 export function ChatRoomRender({
     roomId,
-    title,
     messages,
     socket,
-    setSelected,
+    setRoomId,
+    setServerUrl,
 }: ChatRoomRenderProps): React.ReactNode {
     const getReply: MutableRefObject<boolean> = useRef(false)
     const roomMessages: Array<messageType> = messages.filter(
-        (m) => m.roomId === roomId
+        (m) =>
+            m.roomId === roomId &&
+            m.serverId === getServerByUrl(socket.serverUrl)?.id
     )
     const msgIds: Array<number> = roomMessages.map((msg) => msg.id)
     const socketOptions: SocketOptions = {
@@ -87,16 +91,22 @@ export function ChatRoomRender({
             <Card>
                 <Card.Body>
                     <Card.Title>
-                        {title}
-                        {setSelected !== undefined && (
+                        ChatsApp
+                        {setRoomId !== undefined && (
                             <Card.Title.Control>
                                 <RoomMenu
-                                    setSelected={setSelected}
+                                    setRoomId={setRoomId}
+                                    setServerUrl={setServerUrl}
                                     socketOptions={socketOptions}
                                 />
                             </Card.Title.Control>
                         )}
                     </Card.Title>
+
+                    <Card.Description>
+                        You are now connected to the{" "}
+                        {getServerByUrl(socket.serverUrl)?.name} server.
+                    </Card.Description>
 
                     <MessageHistory
                         msgIds={msgIds}
@@ -237,29 +247,58 @@ function ConnectionIndicator({
 }
 
 export function RoomMenu({
-    setSelected,
+    setRoomId,
+    setServerUrl,
     socketOptions,
 }: {
-    setSelected: Function
+    setRoomId: Function
+    setServerUrl: Function
     socketOptions: SocketOptions
 }) {
     return (
         <details className="dropdown dropdown-bottom">
             <summary className="btn w-24">Rooms</summary>
             <ul className="p-2 shadow menu dropdown-content z-[1] bg-base-100 rounded-box">
-                {chatrooms.map((room) => (
-                    <li key={room.id}>
-                        <a onClick={() => setSelected(room.id)}>
-                            <ConnectionIndicator
-                                socketOptions={{
-                                    ...socketOptions,
-                                    roomId: room.id,
-                                }}
+                <div className="join join-vertical w-full">
+                    {servers.map((server) => (
+                        <div
+                            key={server.id}
+                            className="collapse collapse-arrow join-item"
+                        >
+                            <input
+                                type="radio"
+                                name="my-accordion-2"
+                                defaultChecked={
+                                    socketOptions.serverUrl === server.url
+                                }
                             />
-                            <span>{room.name}</span>
-                        </a>
-                    </li>
-                ))}
+                            <div className="collapse-title font-medium">
+                                {server.name}
+                            </div>
+                            <div className="collapse-content">
+                                {chatrooms.map((room) => (
+                                    <li key={room.id}>
+                                        <a
+                                            onClick={() => {
+                                                setRoomId(room.id)
+                                                setServerUrl(server.url)
+                                            }}
+                                        >
+                                            <ConnectionIndicator
+                                                socketOptions={{
+                                                    ...socketOptions,
+                                                    roomId: room.id,
+                                                    serverUrl: server.url,
+                                                }}
+                                            />
+                                            <span>{room.name}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </ul>
         </details>
     )

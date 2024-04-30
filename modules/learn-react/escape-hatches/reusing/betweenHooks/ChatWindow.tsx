@@ -1,52 +1,48 @@
-import React, { useRef, useState } from "react"
+import React, { useState } from "react"
 import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
 import { FakeSocket, messageType } from "./net"
 
-const serverUrl = "https://localhost:7000"
-
 type ChatWindowProps = {
     roomId: number
-    setSelected: Function
+    setRoomId: Function
     messages: Array<messageType>
     setMessages: Function
 }
 
 function ChatRoom({
     roomId,
-    setSelected,
+    setRoomId,
     messages,
     setMessages,
 }: ChatWindowProps): React.ReactNode {
-    const serverUrlRef: React.MutableRefObject<string> = useRef(serverUrl)
+    const [serverUrl, setServerUrl] = useState("https://localhost:7000")
 
     const connection: FakeSocket = useChatRoom({
-        serverUrl: serverUrlRef.current,
+        serverUrl: serverUrl,
         roomId: roomId,
         setMessages: setMessages,
     })
 
-    const title: string = "Chatroom"
-
     return (
         <ChatRoomRender
             roomId={roomId}
-            title={title}
             messages={messages}
             socket={connection}
-            setSelected={setSelected}
+            setRoomId={setRoomId}
+            setServerUrl={setServerUrl}
         />
     )
 }
 
 export default function ChatWindow(): React.ReactNode {
     const [messages, setMessages] = useState([])
-    const [selected, setSelected] = useState(0)
+    const [roomId, setRoomId] = useState(0)
 
     return (
         <ChatRoom
-            roomId={selected}
-            setSelected={setSelected}
+            roomId={roomId}
+            setRoomId={setRoomId}
             messages={messages}
             setMessages={setMessages}
         />

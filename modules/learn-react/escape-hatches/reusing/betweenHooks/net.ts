@@ -6,6 +6,22 @@ let nextId = 0
 let socketItems: Array<SocketItem> = []
 let listeners: Array<Function> = []
 
+type serverType = {
+    id: number
+    name: string
+    url: string
+}
+
+export const servers: Array<serverType> = [
+    { id: 0, name: "Andromeda", url: `https://localhost:7000` },
+    { id: 1, name: "Butterfly", url: `https://localhost:7001` },
+    { id: 2, name: "Cartwheel", url: `https://localhost:7002` },
+]
+
+export function getServerByUrl(serverUrl: string): serverType | undefined {
+    return servers.find((server) => server.url === serverUrl)
+}
+
 export interface SocketOptions {
     serverUrl: string
     roomId: number
@@ -94,6 +110,7 @@ export type messageType = {
     id: number
     userId: number
     roomId: number
+    serverId: number
     message: string
 }
 
@@ -156,6 +173,7 @@ export class FakeSocket {
             id: this.msgId,
             userId: userId,
             roomId: this.roomId,
+            serverId: getServerByUrl(this.serverUrl)?.id || 0,
             message: msg,
         }
     }
