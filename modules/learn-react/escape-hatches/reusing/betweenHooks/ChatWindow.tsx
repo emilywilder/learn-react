@@ -35,10 +35,7 @@ function ChatRoom({
             messages={messages}
             socket={connection}
             setSelected={setSelected}
-        >
-            This component uses a custom hook to define the chat room
-            functionality.
-        </ChatRoomRender>
+        />
     )
 }
 
