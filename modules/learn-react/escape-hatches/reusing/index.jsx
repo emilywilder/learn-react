@@ -4,6 +4,7 @@ import ReadingLesson from "@/components/ReadingLesson"
 import Sharing from "./sharing/App"
 import ShareLogic from "./shareLogic/App"
 import BetweenHooks from "./betweenHooks/App"
+import EventHandlers from "./eventHandlers/App"
 
 export default function Home() {
     return (
@@ -39,7 +40,7 @@ const sublessons = [
     {
         id: 5,
         title: "Passing event handlers to custom Hooks",
-        // component: EventHandlers,
+        component: EventHandlers,
     },
     {
         id: 6,
