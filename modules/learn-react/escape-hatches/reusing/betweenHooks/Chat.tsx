@@ -1,11 +1,21 @@
-import { createContext, createRef, useEffect, useRef, useState } from "react"
-import { useSocketItemStore } from "./net"
+import React, {
+    MutableRefObject,
+    ReactNode,
+    useEffect,
+    useRef,
+    useState,
+} from "react"
+import {
+    FakeSocket,
+    messageType,
+    SocketOptions,
+    useSocketItemStore,
+} from "./net"
 import { ChatBubble } from "react-daisyui"
 import { Card } from "./Card"
 
-export const SfxContext = createContext(true)
-export const CountsContext = createContext([])
-const replyRef = createRef(false)
+// export const SfxContext = createContext(true)
+// const replyRef = createRef()
 
 export const chatrooms = [
     { id: 0, name: "General" },
@@ -18,14 +28,21 @@ const users = [
     { id: 1, name: "Guest" },
 ]
 
-export function findRoomById(roomId) {
+export function findRoomById(roomId: number) {
     return chatrooms.find((r) => r.id === Number(roomId))
 }
 
-export const findRoomByName = (name) => chatrooms.find((r) => r.name === name)
-
-function findUserById(userId) {
+function findUserById(userId: number) {
     return users.find((x) => x.id === userId)
+}
+
+type ChatRoomRenderProps = {
+    roomId: number
+    title: string
+    messages: Array<messageType>
+    socket: FakeSocket
+    setSelected: Function
+    children: ReactNode
 }
 
 export function ChatRoomRender({
@@ -35,12 +52,16 @@ export function ChatRoomRender({
     socket,
     setSelected,
     children,
-}) {
-    const getReply = useRef(replyRef)
-    const room = findRoomById(roomId)
-    const roomMessages = messages.filter((m) => m.roomId === room.id)
-    const msgIds = roomMessages.map((msg) => msg.id)
-    const socketOptions = { serverUrl: socket.serverUrl, roomId: roomId }
+}: ChatRoomRenderProps): React.ReactNode {
+    const getReply: MutableRefObject<boolean> = useRef(false)
+    const roomMessages: Array<messageType> = messages.filter(
+        (m) => m.roomId === roomId
+    )
+    const msgIds: Array<number> = roomMessages.map((msg) => msg.id)
+    const socketOptions: SocketOptions = {
+        serverUrl: socket.serverUrl,
+        roomId: roomId,
+    }
 
     function getApiReply() {
         setTimeout(async () => {
@@ -51,22 +72,24 @@ export function ChatRoomRender({
         }, 1000)
     }
 
-    function findMessageById(msgId) {
+    function findMessageById(msgId: number) {
         return roomMessages.find((x) => x.id === msgId)
     }
 
-    function messageInGroup(msgId) {
-        const message = roomMessages.find((m) => m.id === msgId) || {}
-        const prev = roomMessages.find((m) => m.id === msgId - 1) || {}
-        return message.userId === prev.userId
+    function messageInGroup(msgId: number): boolean {
+        const message = roomMessages.find((m) => m.id === msgId)
+        const prev = roomMessages.find((m) => m.id === msgId - 1)
+        return message !== undefined && prev !== undefined
+            ? message.userId === prev.userId
+            : false
     }
 
-    if (getReply.current === true) {
+    if (getReply.current) {
         getApiReply()
         getReply.current = false
     }
 
-    function handleSubmit(text) {
+    function handleSubmit(text: string) {
         socket.message(1, text)
         getReply.current = true
     }
@@ -109,34 +132,17 @@ export function ChatRoomRender({
     )
 }
 
-function ReconnectionStatus({ count }) {
-    return (
-        <div className="flex space-x-2 items-center">
-            {count > 0 && (
-                <>
-                    <span className="text-stone-400 ">Reconnected</span>
-                    {count !== 1 && (
-                        <span className="badge badge-primary countdown">
-                            {count}
-                        </span>
-                    )}
-                </>
-            )}
-        </div>
-    )
-}
-
-function ChatForm({ handleSubmit, children }) {
+function ChatForm({ handleSubmit }: { handleSubmit: Function }) {
     const [text, setText] = useState("")
 
-    function handleClick(e) {
-        e.preventDefault()
+    function handleClick(event: React.SyntheticEvent) {
+        event.preventDefault()
         setText("")
         handleSubmit(text)
     }
 
     return (
-        <form className="w-full space-y-4 " onSubmit={(e) => handleClick(e)}>
+        <form className="w-full space-y-4 " onSubmit={handleClick}>
             <input
                 className="w-full input input-bordered"
                 placeholder="Type here..."
@@ -145,7 +151,6 @@ function ChatForm({ handleSubmit, children }) {
                 required
             />
             <div className="flex justify-between items-center">
-                <div className="order-first">{children}</div>
                 <div className="order-last">
                     <button type="submit" className="btn">
                         Send
@@ -156,11 +161,19 @@ function ChatForm({ handleSubmit, children }) {
     )
 }
 
-function MessageHistory({ msgIds, findMessageById, messageInGroup }) {
-    const scrollRef = createRef(null)
+function MessageHistory({
+    msgIds,
+    findMessageById,
+    messageInGroup,
+}: {
+    msgIds: Array<number>
+    findMessageById: (msgId: number) => messageType | undefined
+    messageInGroup: (msgId: number) => boolean
+}) {
+    const scrollRef: React.LegacyRef<HTMLDivElement> = useRef(null)
 
     useEffect(() => {
-        scrollRef.current.scrollIntoView({
+        scrollRef.current?.scrollIntoView({
             block: "nearest",
             behavior: "smooth",
         })
@@ -181,19 +194,45 @@ function MessageHistory({ msgIds, findMessageById, messageInGroup }) {
     )
 }
 
-function ChatMessage({ msgId, findMessageById, messageInGroup }) {
+function ChatMessage({
+    msgId,
+    findMessageById,
+    messageInGroup,
+}: {
+    msgId: number
+    findMessageById: (msgId: number) => messageType | undefined
+    messageInGroup: (msgId: number) => boolean
+}) {
     const message = findMessageById(msgId)
-    const user = findUserById(message.userId)
-    const isInGroup = messageInGroup(message.id)
+    const user = message ? findUserById(message.userId) : undefined
+    const isInGroup = message ? messageInGroup(message.id) : undefined
+
     return (
-        <ChatBubble end={user.id === 0 ? false : true}>
-            {!isInGroup && <ChatBubble.Header>{user.name}</ChatBubble.Header>}
-            <ChatBubble.Message>{message.message}</ChatBubble.Message>
-        </ChatBubble>
+        <>
+            {message ? (
+                <ChatBubble end={user?.id !== 0}>
+                    {!isInGroup && (
+                        <ChatBubble.Header>{user?.name}</ChatBubble.Header>
+                    )}
+                    <ChatBubble.Message>{message.message}</ChatBubble.Message>
+                </ChatBubble>
+            ) : (
+                <ChatBubble>
+                    <ChatBubble.Header>System</ChatBubble.Header>
+                    <ChatBubble.Message>
+                        Message processing error
+                    </ChatBubble.Message>
+                </ChatBubble>
+            )}
+        </>
     )
 }
 
-function ConnectionIndicator({ socketOptions }) {
+function ConnectionIndicator({
+    socketOptions,
+}: {
+    socketOptions: SocketOptions
+}) {
     const isConnected = useSocketItemStore(socketOptions)
 
     const tooltipText = isConnected ? "Connected" : "Disconnected"
@@ -206,7 +245,13 @@ function ConnectionIndicator({ socketOptions }) {
     )
 }
 
-export function RoomMenu({ setSelected, socketOptions }) {
+export function RoomMenu({
+    setSelected,
+    socketOptions,
+}: {
+    setSelected: Function
+    socketOptions: SocketOptions
+}) {
     return (
         <details className="dropdown dropdown-bottom">
             <summary className="btn w-24">Rooms</summary>

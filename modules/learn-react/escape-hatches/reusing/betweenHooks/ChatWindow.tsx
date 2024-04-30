@@ -1,19 +1,32 @@
-import { useRef, useState } from "react"
+import React, { useRef, useState } from "react"
 import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
+import { FakeSocket } from "./net"
 
 const serverUrl = "https://localhost:7000"
 
-function ChatRoom({ roomId, setSelected, messages, setMessages }) {
-    const serverUrlRef = useRef(serverUrl)
+type ChatWindowProps = {
+    roomId: number
+    setSelected: Function
+    messages: Array<Object>
+    setMessages: Function
+}
 
-    const connection = useChatRoom({
+function ChatRoom({
+    roomId,
+    setSelected,
+    messages,
+    setMessages,
+}: ChatWindowProps): React.ReactNode {
+    const serverUrlRef: React.MutableRefObject<string> = useRef(serverUrl)
+
+    const connection: FakeSocket = useChatRoom({
         serverUrl: serverUrlRef.current,
         roomId: roomId,
         setMessages: setMessages,
     })
 
-    const title = "Custom Hook"
+    const title: string = "Custom Hook"
 
     return (
         <ChatRoomRender
@@ -21,10 +34,6 @@ function ChatRoom({ roomId, setSelected, messages, setMessages }) {
             title={title}
             messages={messages}
             socket={connection}
-            socketOptions={{
-                serverUrl: serverUrlRef.current,
-                roomId: roomId,
-            }}
             setSelected={setSelected}
         >
             This component uses a custom hook to define the chat room
@@ -33,7 +42,7 @@ function ChatRoom({ roomId, setSelected, messages, setMessages }) {
     )
 }
 
-export default function ChatWindow() {
+export default function ChatWindow(): React.ReactNode {
     const [messages, setMessages] = useState([])
     const [selected, setSelected] = useState(0)
 

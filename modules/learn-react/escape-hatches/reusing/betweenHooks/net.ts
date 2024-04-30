@@ -6,12 +6,12 @@ let nextId = 0
 let socketItems: Array<SocketItem> = []
 let listeners: Array<Function> = []
 
-interface SocketOptions {
+export interface SocketOptions {
     serverUrl: string
     roomId: number
 }
 
-interface SocketItem {
+export interface SocketItem {
     id: number
     options: SocketOptions
     socket: FakeSocket
@@ -31,13 +31,6 @@ export const getSocketItemByOptions = (
             si.options.roomId === options.roomId &&
             si.options.serverUrl === options.serverUrl
     )
-}
-
-export const getSocketByOptions = (
-    options: SocketOptions
-): FakeSocket | undefined => {
-    // debugger
-    return getSocketItemByOptions(options)?.socket
 }
 
 const makeSocketItem = (options: SocketOptions): SocketItem => {
@@ -79,13 +72,11 @@ export function useSocketItemStore(options: SocketOptions): boolean {
         return getSocketItemByOptions(options)?.socket.isConnected || false
     }
 
-    const isConnected = useSyncExternalStore(
+    return useSyncExternalStore(
         socketItemStore.subscribe,
         getSnapshot,
         () => true
     )
-
-    return isConnected
 }
 
 export const createConnection = (options: SocketOptions): FakeSocket => {
@@ -97,6 +88,13 @@ export const createConnection = (options: SocketOptions): FakeSocket => {
         socketItemStore.addSocketItem(newSocketItem)
         return newSocketItem.socket
     }
+}
+
+export type messageType = {
+    id: number
+    userId: number
+    roomId: number
+    message: string
 }
 
 export class FakeSocket {
@@ -152,28 +150,23 @@ export class FakeSocket {
         }
     }
 
-    createMessage(userId: number, msg: Object) {
+    createMessage(userId: number, msg: string): messageType {
         this.msgId += 1
-        const nextMsg = {
+        return {
             id: this.msgId,
             userId: userId,
             roomId: this.roomId,
             message: msg,
         }
-        return nextMsg
     }
 
-    message(userId: number, msg: Object) {
+    message(userId: number, msg: string) {
         if (this.callback) {
             this.msgId = this.msgId + 1
             const nextMsg = this.createMessage(userId, msg)
             this.callback(nextMsg)
         } else {
-            console.debug(
-                `message: ${JSON.stringify(
-                    msg
-                )} sent without callback specified`
-            )
+            console.debug(`message: ${msg} sent without callback specified`)
         }
     }
 }
