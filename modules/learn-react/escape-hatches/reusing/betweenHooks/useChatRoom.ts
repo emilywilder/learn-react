@@ -1,8 +1,8 @@
 import { useEffect } from "react"
 import { createConnection, messageType } from "./net"
 
-import messageSendSfx from "/public/sounds/msg-notification-high.ogg"
-import messageRecvSfx from "/public/sounds/msg-notification-low.ogg"
+import messageSendSfx from "/public/sounds/message-send.ogg"
+import messageRecvSfx from "/public/sounds/message-recv.ogg"
 import useSound from "use-sound"
 
 export function useChatRoom({
