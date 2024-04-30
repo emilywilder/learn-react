@@ -1,14 +1,14 @@
 import React, { useRef, useState } from "react"
 import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
-import { FakeSocket } from "./net"
+import { FakeSocket, messageType } from "./net"
 
 const serverUrl = "https://localhost:7000"
 
 type ChatWindowProps = {
     roomId: number
     setSelected: Function
-    messages: Array<Object>
+    messages: Array<messageType>
     setMessages: Function
 }
 
