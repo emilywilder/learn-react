@@ -7,9 +7,15 @@ GREEN='\033[0;32m'
 LOGFILE="$(basename "$0").log"
 PACKAGES="react react-dom eslint-plugin-react-hooks"
 ERRORS=0
+NPM_ARGS=""
 
 usage() {
-    echo "usage: $(basename "$0") [install|uninstall]" >&2
+    echo "usage: $(basename "$0") [-f force] <command>" >&2
+    echo
+    echo "command can be any of the following:"
+    echo
+    echo "   install      install experimental"
+    echo "   uninstall    install latest"
 }
 
 incr_errors() {
@@ -23,7 +29,7 @@ install_package() {
     else
         _package="${1}"
         printf "Installing %s..." "${_package}"
-        if npm install "${_package}" > "${LOGFILE}" 2>&1; then
+        if npm install "${NPM_ARGS}" "${_package}" > "${LOGFILE}" 2>&1; then
             echo "${GREEN}OK${RESET_COLOR}"
         else
             echo "${RED}failed${RESET_COLOR}"
@@ -44,6 +50,20 @@ install_packages_version() {
         done
     fi
 }
+
+while getopts "f" opt; do
+  case $opt in
+    f)
+      NPM_ARGS="--force"
+      ;;
+    \?)
+      usage
+      exit 1
+      ;;
+  esac
+done
+
+shift $((OPTIND-1))
 
 case "${1}" in
     "install")
