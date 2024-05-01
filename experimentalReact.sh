@@ -52,18 +52,18 @@ install_packages_version() {
 }
 
 while getopts "f" opt; do
-  case $opt in
-    f)
-      NPM_ARGS="--force"
-      ;;
-    \?)
-      usage
-      exit 1
-      ;;
-  esac
+    case $opt in
+        f)
+            NPM_ARGS="--force"
+            ;;
+        \?)
+            usage
+            exit 1
+            ;;
+    esac
 done
 
-shift $((OPTIND-1))
+shift $((OPTIND - 1))
 
 case "${1}" in
     "install")
