@@ -5,6 +5,7 @@ import Sharing from "./sharing/App"
 import ShareLogic from "./shareLogic/App"
 import BetweenHooks from "./betweenHooks/App"
 import EventHandlers from "./eventHandlers/App"
+import WhenToUse from "./whenToUse/App"
 
 export default function Home() {
     return (
@@ -46,7 +47,7 @@ const sublessons = [
     {
         id: 6,
         title: "When to use custom Hooks",
-        // component: WhenToUse,
+        component: WhenToUse,
     },
     {
         id: 7,
