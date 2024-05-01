@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { experimental_useEffectEvent as useEffectEvent, useEffect } from "react"
 import { createConnection, messageType } from "./net"
 
 export function useChatRoom({
@@ -14,14 +14,15 @@ export function useChatRoom({
         serverUrl: serverUrl,
         roomId: roomId,
     }
+    const onMessage = useEffectEvent(onReceiveMessage)
     let connection = createConnection(options)
 
     useEffect(() => {
         connection.connect()
         connection.on("message", (receivedMessage: messageType) =>
-            onReceiveMessage(receivedMessage)
+            onMessage(receivedMessage)
         )
         return () => connection.disconnect()
-    }, [roomId, serverUrl, connection, onReceiveMessage])
+    }, [roomId, serverUrl, connection])
     return connection
 }
