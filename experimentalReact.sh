@@ -22,14 +22,15 @@ incr_errors() {
     ERRORS=$((ERRORS + 1))
 }
 
-install_package() {
-    if [ -z "${1}" ]; then
-        echo "${RED}ERROR:${RESET_COLOR} install_package called without a package to install" >&2
+install_packages() {
+    if [ ! $# -gt 0 ]; then
+        echo "${RED}ERROR:${RESET_COLOR} install_packages called without a list of packages to install" >&2
         incr_errors
     else
-        _package="${1}"
-        printf "Installing %s..." "${_package}"
-        if npm install "${NPM_ARGS}" "${_package}" > "${LOGFILE}" 2>&1; then
+        _packages="$*"
+        printf "Installing %s..." "${_packages}"
+        # shellcheck disable=SC2086
+        if npm install "${NPM_ARGS}" ${_packages} > "${LOGFILE}" 2>&1; then
             echo "${GREEN}OK${RESET_COLOR}"
         else
             echo "${RED}failed${RESET_COLOR}"
@@ -44,10 +45,13 @@ install_packages_version() {
         echo "${RED}ERROR:${RESET_COLOR} install_packages_version called without a version" >&2
         incr_errors
     else
+        _packages=""
         _version=${1}
         for _package in ${PACKAGES}; do
-            install_package "${_package}@${_version}"
+            _packages="${_packages} ${_package}@${_version}"
         done
+        install_packages "${_packages}"
+
     fi
 }
 
