@@ -3,6 +3,10 @@ import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
 import { FakeSocket, messageType } from "./net"
 
+import messageSendSfx from "/public/sounds/message-send.ogg"
+import messageRecvSfx from "/public/sounds/message-recv.ogg"
+import useSound from "use-sound"
+
 type ChatWindowProps = {
     roomId: number
     setRoomId: Function
@@ -17,11 +21,19 @@ function ChatRoom({
     setMessages,
 }: ChatWindowProps): React.ReactNode {
     const [serverUrl, setServerUrl] = useState("https://localhost:7000")
+    const [playRecv] = useSound(messageRecvSfx)
+    const [playSend] = useSound(messageSendSfx)
 
     const connection: FakeSocket = useChatRoom({
         serverUrl: serverUrl,
         roomId: roomId,
-        setMessages: setMessages,
+        onReceiveMessage: (receivedMessage: messageType) => {
+            setMessages((msgs: Array<messageType>) => [
+                ...msgs,
+                receivedMessage,
+            ])
+            receivedMessage.userId === 0 ? playRecv() : playSend()
+        },
     })
 
     return (
