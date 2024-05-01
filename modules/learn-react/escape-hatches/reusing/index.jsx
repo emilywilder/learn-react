@@ -41,6 +41,7 @@ const sublessons = [
         id: 5,
         title: "Passing event handlers to custom Hooks",
         component: EventHandlers,
+        experimental: true,
     },
     {
         id: 6,
