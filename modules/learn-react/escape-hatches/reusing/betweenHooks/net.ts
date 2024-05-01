@@ -6,7 +6,7 @@ let nextId = 0
 let socketItems: Array<SocketItem> = []
 let listeners: Array<Function> = []
 
-type serverType = {
+export type serverType = {
     id: number
     name: string
     url: string

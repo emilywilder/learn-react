@@ -4,12 +4,18 @@ import {
     getServerByUrl,
     messageType,
     servers,
+    serverType,
     SocketOptions,
     useSocketItemStore,
 } from "./net"
 import { Card } from "./Card"
 
-export const chatrooms = [
+type roomType = {
+    id: number
+    name: string
+}
+
+export const rooms = [
     { id: 0, name: "General" },
     { id: 1, name: "Travel" },
     { id: 2, name: "Music" },
@@ -21,7 +27,7 @@ const users = [
 ]
 
 export function findRoomById(roomId: number) {
-    return chatrooms.find((r) => r.id === Number(roomId))
+    return rooms.find((r) => r.id === Number(roomId))
 }
 
 function findUserById(userId: number) {
@@ -86,6 +92,11 @@ export function ChatRoomRender({
         getReply.current = true
     }
 
+    const handleSelectRoom = (room: roomType, server: serverType) => {
+        setRoomId(room.id)
+        setServerUrl(server.url)
+    }
+
     return (
         <div>
             <Card>
@@ -95,9 +106,8 @@ export function ChatRoomRender({
                         {setRoomId !== undefined && (
                             <Card.Title.Control>
                                 <RoomMenu
-                                    setRoomId={setRoomId}
-                                    setServerUrl={setServerUrl}
                                     socketOptions={socketOptions}
+                                    onSelectRoom={handleSelectRoom}
                                 />
                             </Card.Title.Control>
                         )}
@@ -247,13 +257,11 @@ function ConnectionIndicator({
 }
 
 export function RoomMenu({
-    setRoomId,
-    setServerUrl,
     socketOptions,
+    onSelectRoom,
 }: {
-    setRoomId: Function
-    setServerUrl: Function
     socketOptions: SocketOptions
+    onSelectRoom: Function
 }) {
     return (
         <details className="dropdown dropdown-bottom">
@@ -261,45 +269,74 @@ export function RoomMenu({
             <ul className="p-2 shadow menu dropdown-content z-[1] bg-base-100 rounded-box">
                 <div className="join join-vertical w-full">
                     {servers.map((server) => (
-                        <div
+                        <ServerItem
                             key={server.id}
-                            className="collapse collapse-arrow join-item"
-                        >
-                            <input
-                                type="radio"
-                                name="my-accordion-2"
-                                defaultChecked={
-                                    socketOptions.serverUrl === server.url
-                                }
-                            />
-                            <div className="collapse-title font-medium">
-                                {server.name}
-                            </div>
-                            <div className="collapse-content">
-                                {chatrooms.map((room) => (
-                                    <li key={room.id}>
-                                        <a
-                                            onClick={() => {
-                                                setRoomId(room.id)
-                                                setServerUrl(server.url)
-                                            }}
-                                        >
-                                            <ConnectionIndicator
-                                                socketOptions={{
-                                                    ...socketOptions,
-                                                    roomId: room.id,
-                                                    serverUrl: server.url,
-                                                }}
-                                            />
-                                            <span>{room.name}</span>
-                                        </a>
-                                    </li>
-                                ))}
-                            </div>
-                        </div>
+                            socketOptions={socketOptions}
+                            server={server}
+                            onSelectRoom={onSelectRoom}
+                        />
                     ))}
                 </div>
             </ul>
         </details>
+    )
+}
+
+function ServerItem({
+    socketOptions,
+    server,
+    onSelectRoom,
+}: {
+    socketOptions: SocketOptions
+    server: serverType
+    onSelectRoom: Function
+}) {
+    return (
+        <div key={server.id} className="collapse collapse-arrow join-item">
+            <input
+                type="radio"
+                name="my-accordion-2"
+                defaultChecked={socketOptions.serverUrl === server.url}
+            />
+            <div className="collapse-title font-medium">{server.name}</div>
+            <div className="collapse-content">
+                {rooms.map((room) => (
+                    <RoomItem
+                        key={`${server.id}:${room.id}`}
+                        socketOptions={socketOptions}
+                        room={room}
+                        server={server}
+                        onSelectRoom={onSelectRoom}
+                    />
+                ))}
+            </div>
+        </div>
+    )
+}
+
+function RoomItem({
+    socketOptions,
+    room,
+    server,
+    onSelectRoom,
+}: {
+    socketOptions: SocketOptions
+    room: roomType
+    server: serverType
+    onSelectRoom: Function
+}) {
+    return (
+        <li>
+            <a onClick={() => onSelectRoom(room, server)}>
+                <ConnectionIndicator
+                    socketOptions={{
+                        ...socketOptions,
+                        roomId: room.id,
+                        serverUrl: server.url,
+                    }}
+                />
+                <span>{room.name}</span>
+            </a>
+        </li>
     )
 }
