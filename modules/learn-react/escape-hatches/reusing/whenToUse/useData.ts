@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-function useData(url) {
+function useData(url: string | null): JSON | null {
     const [data, setData] = useState(null)
     useEffect(() => {
         if (url) {
@@ -19,3 +19,5 @@ function useData(url) {
     }, [url])
     return data
 }
+
+export default useData

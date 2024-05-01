@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react"
 
-function ShippingForm({ country }) {
+function ShippingForm({ country }: { country: string }): React.ReactNode {
     const [cities, setCities] = useState(null)
     // This Effect fetches cities for a country
     useEffect(() => {
@@ -37,4 +37,9 @@ function ShippingForm({ country }) {
     }, [city])
 
     // ...
+    return <></>
+}
+
+export default function NoHook() {
+    return <ShippingForm country={"USA"} />
 }
