@@ -2,3 +2,5 @@ trailingComma: "es5"
 tabWidth: 4
 semi: false
 enableDebugLogs: true
+plugins:
+  - "prettier-plugin-sh"
