@@ -1,0 +1,60 @@
+#!/bin/sh
+
+RESET_COLOR='\033[0m'
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+
+LOGFILE="$(basename "$0").log"
+PACKAGES="react react-dom eslint-plugin-react-hooks"
+ERRORS=0
+
+usage() {
+    echo "usage: $(basename "$0") [install|uninstall]" >&2
+}
+
+incr_errors() {
+    ERRORS=$((ERRORS + 1))
+}
+
+install_package() {
+    if [ -z "${1}" ]; then
+        echo "${RED}ERROR:${RESET_COLOR} install_package called without a package to install" >&2
+        incr_errors
+    else
+        _package="${1}"
+        printf "Installing %s..." "${_package}"
+        if npm install "${_package}" > "${LOGFILE}" 2>&1; then
+            echo "${GREEN}OK${RESET_COLOR}"
+        else
+            echo "${RED}failed${RESET_COLOR}"
+            grep -A 1 "For a full report see" "${LOGFILE}"
+            incr_errors
+        fi
+    fi
+}
+
+install_packages_version() {
+    if [ -z "${1}" ]; then
+        echo "${RED}ERROR:${RESET_COLOR} install_packages_version called without a version" >&2
+        incr_errors
+    else
+        _version=${1}
+        for _package in ${PACKAGES}; do
+            install_package "${_package}@${_version}"
+        done
+    fi
+}
+
+case "${1}" in
+    "install")
+        install_packages_version "experimental"
+        ;;
+    "uninstall")
+        install_packages_version "latest"
+        ;;
+    *)
+        usage
+        ;;
+esac
+
+exit ${ERRORS}
