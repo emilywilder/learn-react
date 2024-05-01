@@ -1,0 +1,205 @@
+[
+  {
+    "id": 0,
+    "country": "USA",
+    "city": "Atlanta",
+    "name": "Intown",
+    "population": "102907"
+  },
+  {
+    "id": 1,
+    "country": "USA",
+    "city": "Atlanta",
+    "name": "Southeastern",
+    "population": "72656"
+  },
+  {
+    "id": 2,
+    "country": "USA",
+    "city": "Atlanta",
+    "name": "Southwestern",
+    "population": "96490"
+  },
+  {
+    "id": 3,
+    "country": "USA",
+    "city": "Atlanta",
+    "name": "Northwestern",
+    "population": "75220"
+  },
+  {
+    "id": 4,
+    "country": "USA",
+    "city": "Atlanta",
+    "name": "Buckhead",
+    "population": "90856"
+  },
+  {
+    "id": 0,
+    "country": "USA",
+    "city": "New York City",
+    "name": "Manhattan",
+    "population": "1694251"
+  },
+  {
+    "id": 1,
+    "country": "USA",
+    "city": "New York City",
+    "name": "Brooklyn",
+    "population": "2736074"
+  },
+  {
+    "id": 2,
+    "country": "USA",
+    "city": "New York City",
+    "name": "Queens",
+    "population": "2405464"
+  },
+  {
+    "id": 3,
+    "country": "USA",
+    "city": "New York City",
+    "name": "The Bronx",
+    "population": "1472654"
+  },
+  {
+    "id": 4,
+    "country": "USA",
+    "city": "New York City",
+    "name": "Staten Island",
+    "population": "495747"
+  },
+  {
+    "id": 0,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Charlottenburg-Wilmersdorf",
+    "population": "319628"
+  },
+  {
+    "id": 1,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Friedrichshain-Kreuzberg",
+    "population": "268225"
+  },
+  {
+    "id": 2,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Lichtenberg",
+    "population": "259881"
+  },
+  {
+    "id": 3,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Marzahn-Hellersdorf",
+    "population": "248264"
+  },
+  {
+    "id": 4,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Mitte",
+    "population": "332919"
+  },
+  {
+    "id": 5,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Neukölln",
+    "population": "310283"
+  },
+  {
+    "id": 6,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Pankow",
+    "population": "366441"
+  },
+  {
+    "id": 7,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Reinickendorf",
+    "population": "240454"
+  },
+  {
+    "id": 8,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Spandau",
+    "population": "223962"
+  },
+  {
+    "id": 9,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Steglitz-Zehlendorf",
+    "population": "293989"
+  },
+  {
+    "id": 10,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Tempelhof-Schöneberg",
+    "population": "335060"
+  },
+  {
+    "id": 11,
+    "country": "Germany",
+    "city": "Berlin",
+    "name": "Treptow-Köpenick",
+    "population": "241335"
+  },
+  {
+    "id": 0,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Hamburg-Mitte",
+    "population": "301543"
+  },
+  {
+    "id": 1,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Altona",
+    "population": "275264"
+  },
+  {
+    "id": 2,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Eimsbüttel",
+    "population": "267051"
+  },
+  {
+    "id": 3,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Hamburg-Nord",
+    "population": "314593"
+  },
+  {
+    "id": 4,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Wandsbek",
+    "population": "441012"
+  },
+  {
+    "id": 5,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Bergedorf",
+    "population": "130260"
+  },
+  {
+    "id": 6,
+    "country": "Germany",
+    "city": "Hamburg",
+    "name": "Harburg",
+    "population": "169426"
+  }
+]
