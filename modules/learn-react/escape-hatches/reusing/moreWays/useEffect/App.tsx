@@ -63,10 +63,9 @@ export default function App() {
     const [show, setShow] = useState(false)
     return (
         <>
-            <button onClick={() => setShow(!show)}>
+            <button className="btn" onClick={() => setShow(!show)}>
                 {show ? "Remove" : "Show"}
             </button>
-            <hr />
             {show && <Welcome />}
         </>
     )

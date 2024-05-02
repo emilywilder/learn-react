@@ -1,4 +1,5 @@
 import UseEffect from "./useEffect/App"
+import { Card } from "./Card"
 
 export default function MoreWays() {
     /*
@@ -11,7 +12,12 @@ export default function MoreWays() {
 
     return (
         <div>
-            <UseEffect />
+            <Card>
+                <Card.Body>
+                    <Card.Title>useEffect</Card.Title>
+                    <UseEffect />
+                </Card.Body>
+            </Card>
         </div>
     )
 }
