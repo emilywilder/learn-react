@@ -63,7 +63,7 @@ function ShippingForm({
     )
 }
 
-export default function NoHook() {
+export default function NoHook(): React.ReactNode {
     const [countries, setCountries] = useState([])
     const [country, setCountry] = useState(null)
     const [fetchingCountries, setFetchingCountries] = useState(false)
