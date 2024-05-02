@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import React, { Fragment, ReactNode } from "react"
 import { Listbox, Transition } from "@headlessui/react"
 import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/20/solid"
 import BarChart from "./Chart"
@@ -67,6 +67,41 @@ export default function ShippingFormRender({
                 )}
             </div>
         </div>
+    )
+}
+
+export function CountryForm({
+    countries,
+    country,
+    setCountry,
+    fetchingCountries,
+    children,
+}: {
+    countries: Array<string> | null
+    country: string | null
+    setCountry: Function
+    fetchingCountries: boolean
+    children: ReactNode
+}) {
+    return (
+        <>
+            <div className="z-20">
+                {Array.isArray(countries) && countries.length > 0 ? (
+                    <ListboxSelect
+                        options={countries}
+                        selected={country || "Select a country"}
+                        setSelected={setCountry}
+                        fetching={fetchingCountries}
+                    />
+                ) : (
+                    <>
+                        <Spinner />
+                    </>
+                )}
+            </div>
+
+            <div className="z-10">{children}</div>
+        </>
     )
 }
 

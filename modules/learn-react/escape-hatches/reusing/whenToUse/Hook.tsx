@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 
 import useData from "./useData"
-import ShippingFormRender, { ListboxSelect, Spinner } from "./Forms"
+import ShippingFormRender, { CountryForm } from "./Forms"
 
 function ShippingForm({
     country,
@@ -37,25 +37,13 @@ export default function Hook(): React.ReactNode {
     const [country, setCountry] = useState<string | null>(null)
 
     return (
-        <>
-            <div className="z-20">
-                {Array.isArray(countries) && countries.length > 0 ? (
-                    <ListboxSelect
-                        options={countries}
-                        selected={country || "Select a country"}
-                        setSelected={setCountry}
-                        fetching={fetchingCountries}
-                    />
-                ) : (
-                    <>
-                        <Spinner />
-                    </>
-                )}
-            </div>
-
-            <div className="z-10">
-                <ShippingForm key={country} country={country} />
-            </div>
-        </>
+        <CountryForm
+            countries={countries}
+            country={country}
+            setCountry={setCountry}
+            fetchingCountries={fetchingCountries}
+        >
+            <ShippingForm key={country} country={country} />
+        </CountryForm>
     )
 }
