@@ -1,3 +1,5 @@
+import UseEffect from "./useEffect/App"
+
 export default function MoreWays() {
     /*
         useEffect
@@ -7,5 +9,9 @@ export default function MoreWays() {
         css
     */
 
-    return <></>
+    return (
+        <div>
+            <UseEffect />
+        </div>
+    )
 }
