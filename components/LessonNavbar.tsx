@@ -55,7 +55,7 @@ export default function LessonNavbar({
 
     return (
         <>
-            <div className={`h-[${navbarHeight}]`}>
+            <div className={`h-[${navbarHeight}] z-50`}>
                 <div className="navbar bg-base-100 space-x-0">
                     <div className="flex-1 breadcrumbs">
                         <ul>
@@ -77,7 +77,7 @@ export default function LessonNavbar({
                     />
                 </div>
             </div>
-            <div className={`h-[calc(100vh-${navbarHeight})]`}>
+            <div className={`h-[calc(100vh-${navbarHeight})] z-10`}>
                 {selectedSublesson && (
                     <Sublesson sublesson={selectedSublesson} />
                 )}
@@ -138,7 +138,7 @@ function SublessonMenu({
                         </label>
                         <ul
                             tabIndex={0}
-                            className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-96"
+                            className="dropdown-content z-[100] menu p-2 shadow bg-base-100 rounded-box w-96"
                         >
                             {listSublessons}
                         </ul>
