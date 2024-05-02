@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react"
 
+import ShippingFormRender from "./Forms"
+
 function ShippingForm({ country }: { country: string }): React.ReactNode {
     const [cities, setCities] = useState(null)
     // This Effect fetches cities for a country
@@ -37,7 +39,20 @@ function ShippingForm({ country }: { country: string }): React.ReactNode {
     }, [city])
 
     // ...
-    return <></>
+    const [fetchingCities, setFetchingCities] = useState(false)
+    const [fetchingAreas, setFetchingAreas] = useState(false)
+
+    return (
+        <ShippingFormRender
+            country={country}
+            cities={cities}
+            city={city}
+            setCity={setCity}
+            areas={areas}
+            fetchingCities={fetchingCities}
+            fetchingAreas={fetchingAreas}
+        />
+    )
 }
 
 export default function NoHook() {
