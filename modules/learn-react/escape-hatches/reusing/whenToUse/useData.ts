@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react"
 
-function useData(url: string | null): JSON | null {
-    const [data, setData] = useState(null)
+export default function useData(url: string | null, setFetching: Function) {
+    const [data, setData] = useState<any>(null)
+
     useEffect(() => {
         if (url) {
             let ignore = false
+            setFetching(true)
             fetch(url)
                 .then((response) => response.json())
                 .then((json) => {
                     if (!ignore) {
+                        setFetching(false)
                         setData(json)
                     }
                 })
@@ -16,8 +19,7 @@ function useData(url: string | null): JSON | null {
                 ignore = true
             }
         }
-    }, [url])
+    }, [url, setFetching])
+
     return data
 }
-
-export default useData
