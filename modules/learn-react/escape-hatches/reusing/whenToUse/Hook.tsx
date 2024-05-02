@@ -54,7 +54,7 @@ export default function Hook(): React.ReactNode {
             </div>
 
             <div className="z-10">
-                <ShippingForm country={country} />
+                <ShippingForm key={country} country={country} />
             </div>
         </>
     )
