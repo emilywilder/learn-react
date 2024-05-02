@@ -1,5 +1,5 @@
 import toast from "react-hot-toast"
-import { useOnlineStatus } from "./useOnlineStatus.js"
+import { useOnlineStatus } from "./useOnlineStatus"
 
 function StatusBar() {
     const isOnline = useOnlineStatus()

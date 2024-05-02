@@ -26,7 +26,6 @@ export default function SaveButton() {
     }
 
     return (
-        // use <Button> rather than <button> NOT IN EXAMPLE
         <button className="btn" disabled={!isOnline} onClick={handleSaveClick}>
             {isOnline ? "Save progress" : "Reconnecting..."}
         </button>
