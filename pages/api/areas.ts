@@ -3,10 +3,8 @@ import locationData from "./location_data.json"
 
 const getAreas = (city: string): locationRecord[] =>
     locationData.filter((location: locationRecord) => location.city === city)
-// .map((location) => location.area)
-// .filter((n, i, arr) => i === arr.indexOf(n))
 
-type locationRecord = {
+export type locationRecord = {
     id: number
     country: string
     city: string
