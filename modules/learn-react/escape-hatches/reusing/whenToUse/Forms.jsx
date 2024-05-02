@@ -3,7 +3,7 @@ import { Listbox, Transition } from "@headlessui/react"
 import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/20/solid"
 import BarChart from "./Chart"
 
-function Spinner({ size = "md" }) {
+export function Spinner({ size = "md" }) {
     return (
         <div className="flex justify-center place-items-center h-full p-2">
             <span className={`loading loading-spinner loading-${size}`}></span>
