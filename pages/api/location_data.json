@@ -4,202 +4,202 @@
     "country": "USA",
     "city": "Atlanta",
     "area": "Intown",
-    "population": "102907"
+    "population": 102907
   },
   {
     "id": 1,
     "country": "USA",
     "city": "Atlanta",
     "area": "Southeastern",
-    "population": "72656"
+    "population": 72656
   },
   {
     "id": 2,
     "country": "USA",
     "city": "Atlanta",
     "area": "Southwestern",
-    "population": "96490"
+    "population": 96490
   },
   {
     "id": 3,
     "country": "USA",
     "city": "Atlanta",
     "area": "Northwestern",
-    "population": "75220"
+    "population": 75220
   },
   {
     "id": 4,
     "country": "USA",
     "city": "Atlanta",
     "area": "Buckhead",
-    "population": "90856"
+    "population": 90856
   },
   {
     "id": 0,
     "country": "USA",
     "city": "New York City",
     "area": "Manhattan",
-    "population": "1694251"
+    "population": 1694251
   },
   {
     "id": 1,
     "country": "USA",
     "city": "New York City",
     "area": "Brooklyn",
-    "population": "2736074"
+    "population": 2736074
   },
   {
     "id": 2,
     "country": "USA",
     "city": "New York City",
     "area": "Queens",
-    "population": "2405464"
+    "population": 2405464
   },
   {
     "id": 3,
     "country": "USA",
     "city": "New York City",
     "area": "The Bronx",
-    "population": "1472654"
+    "population": 1472654
   },
   {
     "id": 4,
     "country": "USA",
     "city": "New York City",
     "area": "Staten Island",
-    "population": "495747"
+    "population": 495747
   },
   {
     "id": 0,
     "country": "Germany",
     "city": "Berlin",
     "area": "Charlottenburg-Wilmersdorf",
-    "population": "319628"
+    "population": 319628
   },
   {
     "id": 1,
     "country": "Germany",
     "city": "Berlin",
     "area": "Friedrichshain-Kreuzberg",
-    "population": "268225"
+    "population": 268225
   },
   {
     "id": 2,
     "country": "Germany",
     "city": "Berlin",
     "area": "Lichtenberg",
-    "population": "259881"
+    "population": 259881
   },
   {
     "id": 3,
     "country": "Germany",
     "city": "Berlin",
     "area": "Marzahn-Hellersdorf",
-    "population": "248264"
+    "population": 248264
   },
   {
     "id": 4,
     "country": "Germany",
     "city": "Berlin",
     "area": "Mitte",
-    "population": "332919"
+    "population": 332919
   },
   {
     "id": 5,
     "country": "Germany",
     "city": "Berlin",
     "area": "Neukölln",
-    "population": "310283"
+    "population": 310283
   },
   {
     "id": 6,
     "country": "Germany",
     "city": "Berlin",
     "area": "Pankow",
-    "population": "366441"
+    "population": 366441
   },
   {
     "id": 7,
     "country": "Germany",
     "city": "Berlin",
     "area": "Reinickendorf",
-    "population": "240454"
+    "population": 240454
   },
   {
     "id": 8,
     "country": "Germany",
     "city": "Berlin",
     "area": "Spandau",
-    "population": "223962"
+    "population": 223962
   },
   {
     "id": 9,
     "country": "Germany",
     "city": "Berlin",
     "area": "Steglitz-Zehlendorf",
-    "population": "293989"
+    "population": 293989
   },
   {
     "id": 10,
     "country": "Germany",
     "city": "Berlin",
     "area": "Tempelhof-Schöneberg",
-    "population": "335060"
+    "population": 335060
   },
   {
     "id": 11,
     "country": "Germany",
     "city": "Berlin",
     "area": "Treptow-Köpenick",
-    "population": "241335"
+    "population": 241335
   },
   {
     "id": 0,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Hamburg-Mitte",
-    "population": "301543"
+    "population": 301543
   },
   {
     "id": 1,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Altona",
-    "population": "275264"
+    "population": 275264
   },
   {
     "id": 2,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Eimsbüttel",
-    "population": "267051"
+    "population": 267051
   },
   {
     "id": 3,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Hamburg-Nord",
-    "population": "314593"
+    "population": 314593
   },
   {
     "id": 4,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Wandsbek",
-    "population": "441012"
+    "population": 441012
   },
   {
     "id": 5,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Bergedorf",
-    "population": "130260"
+    "population": 130260
   },
   {
     "id": 6,
     "country": "Germany",
     "city": "Hamburg",
     "area": "Harburg",
-    "population": "169426"
+    "population": 169426
   }
 ]
