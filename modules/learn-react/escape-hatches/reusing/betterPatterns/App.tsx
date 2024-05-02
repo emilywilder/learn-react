@@ -20,7 +20,7 @@ export default function Sharing() {
                         <Card.Title>React hook</Card.Title>
                         <Card.Description>
                             This example shows both a dynamic save button and
-                            your online status utilizng useSyncExternalStore()
+                            your online status utilizing useSyncExternalStore()
                         </Card.Description>
                         <Card.Actions>
                             <CustomHook />
