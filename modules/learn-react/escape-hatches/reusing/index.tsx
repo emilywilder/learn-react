@@ -7,6 +7,7 @@ import ShareLogic from "./shareLogic/App"
 import BetweenHooks from "./betweenHooks/App"
 import EventHandlers from "./eventHandlers/App"
 import WhenToUse from "./whenToUse/App"
+import BetterPatterns from "./betterPatterns/App"
 
 export default function Home() {
     return (
@@ -53,7 +54,7 @@ const sublessons: Array<sublessonType> = [
     {
         id: 7,
         title: "Custom Hooks help you migrate to better patterns",
-        // component: BetterPatterns,
+        component: BetterPatterns,
     },
     {
         id: 8,
