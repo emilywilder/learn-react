@@ -1,13 +1,11 @@
 "use client" // don't forget this part if you use app dir to mark the whole
-import { data } from "autoprefixer"
 // file as client-side components
-
 /*
     thanks to https://medium.com/@farrel.abyansyah/how-to-use-apexcharts-in-a-next-js-project-96e413bc9b31
     for providing a way to get apexcharts working in next.js
 */
-
 import dynamic from "next/dynamic"
+
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false })
 
 export default function BarChart({ title, dataset }) {
@@ -20,8 +18,9 @@ export default function BarChart({ title, dataset }) {
     }
 
     function getCategories(dataset) {
-        return dataset.map((a) => a.name)
+        return dataset.map((a) => a.area)
     }
+
     const state = {
         series: getSeries(sortedDataset),
         options: {
