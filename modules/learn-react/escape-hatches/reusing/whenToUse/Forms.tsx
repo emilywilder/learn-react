@@ -2,6 +2,7 @@ import { Fragment } from "react"
 import { Listbox, Transition } from "@headlessui/react"
 import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/20/solid"
 import BarChart from "./Chart"
+import { locationRecord } from "@/pages/api/areas"
 
 export function Spinner({ size = "md" }) {
     return (
@@ -19,6 +20,14 @@ export default function ShippingFormRender({
     areas,
     fetchingCities,
     fetchingAreas,
+}: {
+    country: string | null
+    cities: Array<string>
+    city: string | null
+    setCity: Function
+    areas: Array<locationRecord>
+    fetchingCities: boolean
+    fetchingAreas: boolean
 }) {
     return (
         <div className="flex flex-col space-y-2">
@@ -62,9 +71,19 @@ export default function ShippingFormRender({
 }
 
 // taken from https://headlessui.com/react/listbox
-export function ListboxSelect({ options, selected, setSelected, fetching }) {
+export function ListboxSelect({
+    options,
+    selected,
+    setSelected,
+    fetching,
+}: {
+    options: Array<string>
+    selected: string
+    setSelected: Function
+    fetching?: boolean
+}) {
     return (
-        <Listbox value={selected} onChange={setSelected}>
+        <Listbox value={selected} onChange={(x) => setSelected(x)}>
             <div className="relative mt-1">
                 <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none sm:text-sm">
                     <span className="block truncate">{selected}</span>
