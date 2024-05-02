@@ -85,12 +85,3 @@ const sublessons = [
         // component: Challenge5,
     },
 ]
-
-/*
-
-
-    
-     
-
-
-*/
