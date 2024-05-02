@@ -65,7 +65,7 @@ function ShippingForm({
 
 export default function NoHook() {
     const [countries, setCountries] = useState([])
-    const [selected, setSelected] = useState(null)
+    const [country, setCountry] = useState(null)
     const [fetchingCountries, setFetchingCountries] = useState(false)
 
     useEffect(() => {
@@ -90,8 +90,8 @@ export default function NoHook() {
                 {Array.isArray(countries) && countries.length > 0 ? (
                     <ListboxSelect
                         options={countries}
-                        selected={selected || "Select a country"}
-                        setSelected={setSelected}
+                        selected={country || "Select a country"}
+                        setSelected={setCountry}
                         fetching={fetchingCountries}
                     />
                 ) : (
@@ -102,7 +102,7 @@ export default function NoHook() {
             </div>
 
             <div className="z-10">
-                <ShippingForm key={selected} country={selected} />
+                <ShippingForm country={country} />
             </div>
         </>
     )
