@@ -1,4 +1,12 @@
-export default function HeroPage({ backgroundImage, children }) {
+import React, { ReactElement, ReactNode } from "react"
+
+export default function HeroPage({
+    backgroundImage,
+    children,
+}: {
+    backgroundImage: string
+    children: ReactNode
+}) {
     return (
         <div
             className="hero h-[calc(100vh-5em)]"
@@ -14,7 +22,7 @@ export default function HeroPage({ backgroundImage, children }) {
     )
 }
 
-HeroPage.Title = function HeroTitle({ children }) {
+HeroPage.Title = function HeroTitle({ children }: { children: ReactNode }) {
     return (
         <h1 className="mb-5 text-5xl font-bold flex justify-center">
             {children}
@@ -22,10 +30,14 @@ HeroPage.Title = function HeroTitle({ children }) {
     )
 }
 
-HeroPage.Content = function HeroContent({ children }) {
+HeroPage.Content = function HeroContent({ children }: { children: ReactNode }) {
     return <div className="mb-5 flex flex-col items-center">{children}</div>
 }
 
-HeroPage.Actions = function HeroActions({ children }) {
+HeroPage.Actions = function HeroActions({
+    children,
+}: {
+    children: ReactElement
+}) {
     return <div>{children}</div>
 }

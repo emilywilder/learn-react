@@ -1,9 +1,15 @@
 import { StrictMode } from "react"
 
 import "@/app/globals.css"
-import LessonNavbar from "@/components/LessonNavbar"
+import LessonNavbar, { sublessonType } from "@/components/LessonNavbar"
 
-export default function Lesson({ name, sublessons }) {
+export default function Lesson({
+    name,
+    sublessons,
+}: {
+    name: string
+    sublessons: Array<sublessonType>
+}) {
     const mostRecentSublesson = sublessons
         .filter((x) => x.component)
         .reduce(

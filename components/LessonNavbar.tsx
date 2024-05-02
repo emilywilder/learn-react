@@ -1,6 +1,5 @@
 import { useRouter } from "next/router"
-
-import { useState } from "react"
+import { JSXElementConstructor, useState } from "react"
 
 import { TbHome } from "react-icons/tb"
 import { MdErrorOutline } from "react-icons/md"
@@ -15,10 +14,23 @@ import Experimental from "./Experimental"
 const navbarHeight = "5em"
 export const noTailwindClassName = "notailwind ml-4"
 
+export type sublessonType = {
+    id: number
+    title: string
+    component?: JSXElementConstructor<any>
+    url?: string
+    experimental?: boolean
+    usesTailwind?: boolean
+}
+
 export default function LessonNavbar({
     lessonName,
     sublessons,
     defaultSelectedId = 0,
+}: {
+    lessonName: string
+    sublessons: Array<sublessonType>
+    defaultSelectedId: number
 }) {
     const [selectedSublessonId, setSelectedSublessonId] =
         useState(defaultSelectedId)
@@ -29,12 +41,12 @@ export default function LessonNavbar({
 
     const loseFocus = () => {
         const elem = document.activeElement
-        if (elem) {
+        if (elem instanceof HTMLElement) {
             elem.blur()
         }
     }
 
-    function handleMenuClick(id) {
+    function handleMenuClick(id: number) {
         setSelectedSublessonId(id)
         /* daisyUI uses css focus to open and close the menu
           purposely lose focus when clicked to close the menu */
@@ -66,7 +78,9 @@ export default function LessonNavbar({
                 </div>
             </div>
             <div className={`h-[calc(100vh-${navbarHeight})]`}>
-                <Sublesson sublesson={selectedSublesson} />
+                {selectedSublesson && (
+                    <Sublesson sublesson={selectedSublesson} />
+                )}
             </div>
         </>
     )
@@ -89,7 +103,15 @@ function HomeButton() {
     )
 }
 
-function SublessonMenu({ sublessons, selectedSublessonId, onMenuClick }) {
+function SublessonMenu({
+    sublessons,
+    selectedSublessonId,
+    onMenuClick,
+}: {
+    sublessons: Array<sublessonType>
+    selectedSublessonId: number
+    onMenuClick: (id: number) => void
+}) {
     const listSublessons = sublessons.map((sl) => (
         <li key={sl.id}>
             <a
@@ -127,41 +149,47 @@ function SublessonMenu({ sublessons, selectedSublessonId, onMenuClick }) {
     )
 }
 
-function Sublesson({ sublesson }) {
+function Sublesson({ sublesson }: { sublesson: sublessonType }) {
     /*
         disable tailwind for components made before its inclusion
         and set a default margain as the content is too left adjusted
         when tailwind is not used.
     */
 
-    const isExperimental = (sublesson) =>
+    const isExperimental = (sublesson: sublessonType) =>
         sublesson && "experimental" in sublesson && sublesson.experimental
 
-    const hasComponent = (sublesson) =>
+    const hasComponent = (sublesson: sublessonType) =>
         sublesson && "component" in sublesson && sublesson.component
 
-    const isReadingLesson = (sublesson) =>
+    const isReadingLesson = (sublesson: sublessonType) =>
         hasComponent(sublesson) && sublesson.component === ReadingLesson
 
-    function getComponent(sublesson) {
-        if (isExperimental(sublesson)) {
-            return <Experimental />
-        } else if (hasComponent(sublesson)) {
-            if (isReadingLesson(sublesson)) {
-                return "url" in sublesson ? (
-                    <ReadingLesson url={sublesson.url} />
-                ) : (
-                    <ReadingLesson />
-                )
+    function getComponent(sublesson: sublessonType) {
+        if (sublesson) {
+            if (isExperimental(sublesson)) {
+                return <Experimental />
+            } else if (hasComponent(sublesson)) {
+                if (isReadingLesson(sublesson)) {
+                    return "url" in sublesson ? (
+                        <ReadingLesson url={sublesson.url} />
+                    ) : (
+                        <ReadingLesson />
+                    )
+                } else {
+                    return sublesson.component ? (
+                        <sublesson.component />
+                    ) : (
+                        <Blank />
+                    )
+                }
             } else {
-                return <sublesson.component />
+                return <Blank />
             }
-        } else {
-            return <Blank />
-        }
+        } else return <Blank />
     }
 
-    const usesTailwind = (sublesson) =>
+    const usesTailwind = (sublesson: sublessonType) =>
         sublesson && "usesTailwind" in sublesson && !sublesson.usesTailwind
 
     const className =

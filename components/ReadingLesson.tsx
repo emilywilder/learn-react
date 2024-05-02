@@ -2,12 +2,13 @@ import { useRouter } from "next/router"
 
 import HeroPage from "@/components/HeroPage"
 
-export default function ReadingLesson({ url }) {
+export default function ReadingLesson({ url }: { url?: string }) {
     const router = useRouter()
 
     function handleHomeClick() {
-        router.push(url)
+        url && router.push(url)
     }
+
     return (
         <HeroPage
             backgroundImage={"/images/jess-bailey-X5gDoysLbBc-unsplash.jpg"}
