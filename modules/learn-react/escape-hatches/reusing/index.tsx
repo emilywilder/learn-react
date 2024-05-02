@@ -1,3 +1,4 @@
+import { sublessonType } from "@/components/LessonNavbar"
 import Lesson from "@/components/Lesson"
 import ReadingLesson from "@/components/ReadingLesson"
 
@@ -16,7 +17,7 @@ export default function Home() {
     )
 }
 
-const sublessons = [
+const sublessons: Array<sublessonType> = [
     {
         id: 0,
         title: "Custom Hooks: Sharing logic between components",
