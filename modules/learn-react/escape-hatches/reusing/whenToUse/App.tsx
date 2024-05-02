@@ -2,7 +2,7 @@ import React from "react"
 
 import NoHook from "./NoHook"
 import Hook from "./Hook"
-import Card from "@/modules/learn-react/escape-hatches/reusing/whenToUse/Card"
+import { Card } from "./Card"
 
 export default function WhenToUse(): React.ReactNode {
     return (
@@ -10,26 +10,26 @@ export default function WhenToUse(): React.ReactNode {
             <div className="basis-1/2">
                 <div className="flex items-center justify-center">
                     <Card>
-                        <Card.Title>NoHook</Card.Title>
-                        <Card.Content>
+                        <Card.Body>
+                            <Card.Title>NoHook</Card.Title>
                             <p className="tracking-tight md:tracking-normal lg:tracking-wide break-words">
                                 Lorem Ipsum
                             </p>
                             <NoHook />
-                        </Card.Content>
+                        </Card.Body>
                     </Card>
                 </div>
             </div>
             <div className="basis-1/2">
                 <div className="flex items-center justify-center">
                     <Card>
-                        <Card.Title>Hook</Card.Title>
-                        <Card.Content>
+                        <Card.Body>
+                            <Card.Title>Hook</Card.Title>
                             <p className="tracking-tight md:tracking-normal lg:tracking-wide break-words">
                                 Lorem Ipsum
                             </p>
                             <Hook />
-                        </Card.Content>
+                        </Card.Body>
                     </Card>
                 </div>
             </div>
