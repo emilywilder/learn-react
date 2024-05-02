@@ -12,9 +12,11 @@ export default function WhenToUse(): React.ReactNode {
                     <Card>
                         <Card.Body>
                             <Card.Title>NoHook</Card.Title>
-                            <p className="tracking-tight md:tracking-normal lg:tracking-wide break-words">
-                                Lorem Ipsum
-                            </p>
+                            <Card.Description>
+                                This example is implemented without a custom use
+                                hook. The result is some level of code
+                                duplicaiton.
+                            </Card.Description>
                             <NoHook />
                         </Card.Body>
                     </Card>
@@ -25,9 +27,11 @@ export default function WhenToUse(): React.ReactNode {
                     <Card>
                         <Card.Body>
                             <Card.Title>Hook</Card.Title>
-                            <p className="tracking-tight md:tracking-normal lg:tracking-wide break-words">
-                                Lorem Ipsum
-                            </p>
+                            <Card.Description>
+                                This example is implemented with a custom use
+                                hook. This greatly reduces the amount of code
+                                duplication.
+                            </Card.Description>
                             <Hook />
                         </Card.Body>
                     </Card>
