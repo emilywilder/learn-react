@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react"
 
 import ShippingFormRender, { ListboxSelect, Spinner } from "./Forms"
+import { locationRecord } from "@/pages/api/areas"
 
 function ShippingForm({
     country,
 }: {
     country: string | null
 }): React.ReactNode {
-    const [cities, setCities] = useState([])
+    const [cities, setCities] = useState<Array<string> | null>(null)
     // This Effect fetches cities for a country
     useEffect(() => {
         let ignore = false
@@ -25,9 +26,9 @@ function ShippingForm({
         }
     }, [country])
 
-    const [city, setCity] = useState(null)
-    const [areas, setAreas] = useState([])
-    // This Effect fetches areas for the selected city
+    const [city, setCity] = useState<string | null>(null)
+    const [areas, setAreas] = useState<Array<locationRecord> | null>(null)
+
     useEffect(() => {
         if (city) {
             let ignore = false
@@ -64,9 +65,9 @@ function ShippingForm({
 }
 
 export default function NoHook(): React.ReactNode {
-    const [countries, setCountries] = useState([])
-    const [country, setCountry] = useState(null)
-    const [fetchingCountries, setFetchingCountries] = useState(false)
+    const [countries, setCountries] = useState<Array<string> | null>(null)
+    const [country, setCountry] = useState<string | null>(null)
+    const [fetchingCountries, setFetchingCountries] = useState<boolean>(false)
 
     useEffect(() => {
         let ignore = false
