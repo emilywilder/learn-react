@@ -7,7 +7,7 @@ function ShippingForm({
 }: {
     country: string | null
 }): React.ReactNode {
-    const [cities, setCities] = useState(null)
+    const [cities, setCities] = useState([])
     // This Effect fetches cities for a country
     useEffect(() => {
         let ignore = false
@@ -26,7 +26,7 @@ function ShippingForm({
     }, [country])
 
     const [city, setCity] = useState(null)
-    const [areas, setAreas] = useState(null)
+    const [areas, setAreas] = useState([])
     // This Effect fetches areas for the selected city
     useEffect(() => {
         if (city) {
