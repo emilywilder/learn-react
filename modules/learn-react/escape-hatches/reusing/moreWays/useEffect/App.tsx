@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from "react"
 
-const welcomeCss: Object = {
-    opacity: 0,
-    color: "white",
-    padding: "50px",
-    "text-align": "center",
-    "font-size": "50px",
-    "background-image":
-        "radial-gradient(circle, rgba(63,94,251,1) 0%, rgba(252,70,107,1) 100%)",
-}
-
 function Welcome() {
     const ref = useRef(null)
+    const welcomeCss: Object = {
+        opacity: 0,
+        color: "white",
+        padding: "50px",
+        "text-align": "center",
+        "font-size": "50px",
+        "background-image":
+            "radial-gradient(circle, rgba(63,94,251,1) 0%, rgba(252,70,107,1) 100%)",
+    }
 
     useEffect(() => {
         const duration = 1000
