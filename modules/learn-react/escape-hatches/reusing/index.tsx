@@ -1,4 +1,4 @@
-import { sublessonType } from "@/components/LessonNavbar"
+import { sublessonType } from "@/types/components"
 import Lesson from "@/components/Lesson"
 import ReadingLesson from "@/components/ReadingLesson"
 

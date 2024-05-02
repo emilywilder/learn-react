@@ -1,7 +1,8 @@
 import { StrictMode } from "react"
-
 import "@/app/globals.css"
-import LessonNavbar, { sublessonType } from "@/components/LessonNavbar"
+
+import { sublessonType } from "@/types/components"
+import LessonNavbar from "@/components/LessonNavbar"
 
 export default function Lesson({
     name,

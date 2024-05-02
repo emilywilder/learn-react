@@ -1,5 +1,5 @@
 import { useRouter } from "next/router"
-import { JSXElementConstructor, useState } from "react"
+import { useState } from "react"
 
 import { TbHome } from "react-icons/tb"
 import { MdErrorOutline } from "react-icons/md"
@@ -10,18 +10,10 @@ import { AiOutlineExperiment } from "react-icons/ai"
 import Blank from "@/components/Blank"
 import ReadingLesson from "./ReadingLesson"
 import Experimental from "./Experimental"
+import { sublessonType } from "@/types/components"
 
 const navbarHeight = "5em"
 export const noTailwindClassName = "notailwind ml-4"
-
-export type sublessonType = {
-    id: number
-    title: string
-    component?: JSXElementConstructor<any>
-    url?: string
-    experimental?: boolean
-    usesTailwind?: boolean
-}
 
 export default function LessonNavbar({
     lessonName,
