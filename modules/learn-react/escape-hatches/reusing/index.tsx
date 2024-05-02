@@ -8,6 +8,7 @@ import BetweenHooks from "./betweenHooks/App"
 import EventHandlers from "./eventHandlers/App"
 import WhenToUse from "./whenToUse/App"
 import BetterPatterns from "./betterPatterns/App"
+import MoreWays from "./moreWays/App"
 
 export default function Home() {
     return (
@@ -59,7 +60,7 @@ const sublessons: Array<sublessonType> = [
     {
         id: 8,
         title: "There is more than one way to do it",
-        // component: MoreWays,
+        component: MoreWays,
     },
     {
         id: 9,
