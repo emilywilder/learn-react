@@ -1,5 +1,5 @@
 import { Toaster } from "react-hot-toast"
-import CustomHook from "./CustomHook"
+import ReactHook from "./ReactHook"
 
 import { Card } from "./Card"
 
@@ -23,7 +23,7 @@ export default function Sharing() {
                             your online status utilizing useSyncExternalStore()
                         </Card.Description>
                         <Card.Actions>
-                            <CustomHook />
+                            <ReactHook />
                         </Card.Actions>
                     </Card.Body>
                 </Card>
