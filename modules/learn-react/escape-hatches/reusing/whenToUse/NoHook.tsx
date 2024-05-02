@@ -2,15 +2,21 @@ import React, { useEffect, useState } from "react"
 
 import ShippingFormRender, { ListboxSelect, Spinner } from "./Forms"
 
-function ShippingForm({ country }: { country: string }): React.ReactNode {
+function ShippingForm({
+    country,
+}: {
+    country: string | null
+}): React.ReactNode {
     const [cities, setCities] = useState(null)
     // This Effect fetches cities for a country
     useEffect(() => {
         let ignore = false
+        setFetchingCities(true)
         fetch(`/api/cities?country=${country}`)
             .then((response) => response.json())
             .then((json) => {
                 if (!ignore) {
+                    setFetchingCities(false)
                     setCities(json)
                 }
             })
@@ -25,10 +31,12 @@ function ShippingForm({ country }: { country: string }): React.ReactNode {
     useEffect(() => {
         if (city) {
             let ignore = false
+            setFetchingAreas(true)
             fetch(`/api/areas?city=${city}`)
                 .then((response) => response.json())
                 .then((json) => {
                     if (!ignore) {
+                        setFetchingAreas(false)
                         setAreas(json)
                     }
                 })
@@ -56,16 +64,18 @@ function ShippingForm({ country }: { country: string }): React.ReactNode {
 }
 
 export default function NoHook() {
-    const [countries, setCountries] = useState()
+    const [countries, setCountries] = useState([])
     const [selected, setSelected] = useState(null)
     const [fetchingCountries, setFetchingCountries] = useState(false)
 
     useEffect(() => {
         let ignore = false
+        setFetchingCountries(true)
         fetch("/api/countries")
             .then((response) => response.json())
             .then((json) => {
                 if (!ignore) {
+                    setFetchingCountries(false)
                     setCountries(json)
                 }
             })
