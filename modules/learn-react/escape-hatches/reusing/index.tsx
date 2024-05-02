@@ -39,12 +39,12 @@ const sublessons: Array<sublessonType> = [
         id: 4,
         title: "Passing reactive values between Hooks",
         component: BetweenHooks,
+        experimental: true,
     },
     {
         id: 5,
         title: "Passing event handlers to custom Hooks",
         component: EventHandlers,
-        experimental: true,
     },
     {
         id: 6,
