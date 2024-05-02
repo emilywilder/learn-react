@@ -1,6 +1,5 @@
 import toast from "react-hot-toast"
 import { useOnlineStatus } from "./useOnlineStatus.js"
-import Button from "./Button.jsx"
 
 function StatusBar() {
     const isOnline = useOnlineStatus()
@@ -17,9 +16,9 @@ function SaveButton() {
 
     return (
         // use <Button> rather than <button> NOT IN EXAMPLE
-        <Button disabled={!isOnline} onClick={handleSaveClick}>
+        <button className="btn" disabled={!isOnline} onClick={handleSaveClick}>
             {isOnline ? "Save progress" : "Reconnecting..."}
-        </Button>
+        </button>
     )
 }
 
