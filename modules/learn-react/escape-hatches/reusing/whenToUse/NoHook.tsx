@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 
-import ShippingFormRender from "./Forms"
+import ShippingFormRender, { ListboxSelect, Spinner } from "./Forms"
 
 function ShippingForm({ country }: { country: string }): React.ReactNode {
     const [cities, setCities] = useState(null)
@@ -56,5 +56,44 @@ function ShippingForm({ country }: { country: string }): React.ReactNode {
 }
 
 export default function NoHook() {
-    return <ShippingForm country={"USA"} />
+    const [countries, setCountries] = useState()
+    const [selected, setSelected] = useState(null)
+    const [fetchingCountries, setFetchingCountries] = useState(false)
+
+    useEffect(() => {
+        let ignore = false
+        fetch("/api/countries")
+            .then((response) => response.json())
+            .then((json) => {
+                if (!ignore) {
+                    setCountries(json)
+                }
+            })
+        return () => {
+            ignore = true
+        }
+    }, [])
+
+    return (
+        <>
+            <div className="z-20">
+                {Array.isArray(countries) && countries.length > 0 ? (
+                    <ListboxSelect
+                        options={countries}
+                        selected={selected || "Select a country"}
+                        setSelected={setSelected}
+                        fetching={fetchingCountries}
+                    />
+                ) : (
+                    <>
+                        <Spinner />
+                    </>
+                )}
+            </div>
+
+            <div className="z-10">
+                <ShippingForm key={selected} country={selected} />
+            </div>
+        </>
+    )
 }
