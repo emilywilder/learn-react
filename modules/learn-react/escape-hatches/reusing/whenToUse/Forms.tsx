@@ -22,10 +22,10 @@ export default function ShippingFormRender({
     fetchingAreas,
 }: {
     country: string | null
-    cities: Array<string>
+    cities: Array<string> | null
     city: string | null
     setCity: Function
-    areas: Array<locationRecord>
+    areas: Array<locationRecord> | null
     fetchingCities: boolean
     fetchingAreas: boolean
 }) {
