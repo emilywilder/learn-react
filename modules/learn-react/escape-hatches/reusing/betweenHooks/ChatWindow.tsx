@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import { ChatRoomRender } from "./Chat"
 import { useChatRoom } from "./useChatRoom"
 import { FakeSocket, messageType } from "./net"
@@ -19,7 +19,7 @@ function ChatRoom({
     setRoomId,
     messages,
     setMessages,
-}: ChatWindowProps): React.ReactNode {
+}: ChatWindowProps) {
     const [serverUrl, setServerUrl] = useState("https://localhost:7000")
     const [playRecv] = useSound(messageRecvSfx)
     const [playSend] = useSound(messageSendSfx)
@@ -47,9 +47,9 @@ function ChatRoom({
     )
 }
 
-export default function ChatWindow(): React.ReactNode {
-    const [messages, setMessages] = useState([])
-    const [roomId, setRoomId] = useState(0)
+export default function ChatWindow() {
+    const [messages, setMessages] = useState<Array<messageType>>([])
+    const [roomId, setRoomId] = useState<number>(0)
 
     return (
         <ChatRoom

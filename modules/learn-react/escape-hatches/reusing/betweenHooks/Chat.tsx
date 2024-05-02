@@ -1,4 +1,4 @@
-import React, { MutableRefObject, useEffect, useRef, useState } from "react"
+import { MutableRefObject, useEffect, useRef, useState } from "react"
 import {
     FakeSocket,
     getServerByUrl,
@@ -48,7 +48,7 @@ export function ChatRoomRender({
     socket,
     setRoomId,
     setServerUrl,
-}: ChatRoomRenderProps): React.ReactNode {
+}: ChatRoomRenderProps) {
     const getReply: MutableRefObject<boolean> = useRef(false)
     const roomMessages: Array<messageType> = messages.filter(
         (m) =>
