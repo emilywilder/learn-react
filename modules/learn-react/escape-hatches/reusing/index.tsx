@@ -9,6 +9,7 @@ import EventHandlers from "./eventHandlers/App"
 import WhenToUse from "./whenToUse/App"
 import BetterPatterns from "./betterPatterns/App"
 import MoreWays from "./moreWays/App"
+import Challenge1 from "./challenge1/index"
 
 export default function Home() {
     return (
@@ -65,7 +66,7 @@ const sublessons: Array<sublessonType> = [
     {
         id: 9,
         title: "Challenge 1 of 5: Extract a useCounter Hook",
-        // component: Challenge1,
+        component: Challenge1,
     },
     {
         id: 10,
