@@ -1,39 +1,35 @@
-import {
-    experimental_useEffectEvent as useEffectEvent,
-    useEffect,
-    useState,
-} from "react"
+import { useRef, useState } from "react"
+import { useFadeIn } from "./useFadeIn"
 
-export function useFadeIn(ref, duration) {
-    const [isRunning, setIsRunning] = useState(true)
+function Welcome() {
+    const ref = useRef(null)
+    const welcomeCss: Object = {
+        opacity: 0,
+        color: "white",
+        padding: "50px",
+        "text-align": "center",
+        "font-size": "50px",
+        "background-image":
+            "radial-gradient(circle, rgba(63,94,251,1) 0%, rgba(252,70,107,1) 100%)",
+    }
 
-    useAnimationLoop(isRunning, (timePassed) => {
-        const progress = Math.min(timePassed / duration, 1)
-        ref.current.style.opacity = progress
-        if (progress === 1) {
-            setIsRunning(false)
-        }
-    })
+    useFadeIn(ref, 1000)
+
+    return (
+        <h1 className="welcome" ref={ref} style={welcomeCss}>
+            Welcome
+        </h1>
+    )
 }
 
-function useAnimationLoop(isRunning, drawFrame) {
-    const onFrame = useEffectEvent(drawFrame)
-
-    useEffect(() => {
-        if (!isRunning) {
-            return
-        }
-
-        const startTime = performance.now()
-        let frameId = null
-
-        function tick(now) {
-            const timePassed = now - startTime
-            onFrame(timePassed)
-            frameId = requestAnimationFrame(tick)
-        }
-
-        tick()
-        return () => cancelAnimationFrame(frameId)
-    }, [isRunning])
+export default function App() {
+    const [show, setShow] = useState(false)
+    return (
+        <>
+            <button className="btn " onClick={() => setShow(!show)}>
+                {show ? "Remove" : "Show"}
+            </button>
+            {show && <Welcome />}
+        </>
+    )
 }

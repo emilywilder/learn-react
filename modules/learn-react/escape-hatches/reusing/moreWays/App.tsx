@@ -2,6 +2,7 @@ import { Card } from "./Card"
 
 import UseEffect from "./useEffect/App"
 import UseFadeIn from "./useFadeIn/App"
+import UseAnimationLoop from "./useAnimationLoop/App"
 
 export default function MoreWays() {
     /*
@@ -30,6 +31,16 @@ export default function MoreWays() {
                         This example uses a custom hook to control the fade in.
                     </Card.Description>
                     <UseFadeIn />
+                </Card.Body>
+            </Card>
+            <Card>
+                <Card.Body>
+                    <Card.Title>Multiple Custom Hooks</Card.Title>
+                    <Card.Description>
+                        This example uses custom hooks to both control the fade
+                        in and control the animation loop.
+                    </Card.Description>
+                    <UseAnimationLoop />
                 </Card.Body>
             </Card>
         </div>
