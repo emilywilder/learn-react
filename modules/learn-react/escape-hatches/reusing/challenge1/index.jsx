@@ -4,6 +4,7 @@ import App from "./App"
 
 /* Challenge files given
     App.js
+    useCounter.js
 */
 
 export default function Index() {
