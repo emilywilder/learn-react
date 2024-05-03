@@ -9,8 +9,7 @@ function useDelayedValue(value, delay) {
     const [position, setPosition] = useState(value)
 
     useEffect(() => {
-        const id = setInterval(() => setPosition(value), delay)
-        return () => clearInterval(id)
+        setTimeout(() => setPosition(value), delay)
     }, [value, delay])
 
     return position
