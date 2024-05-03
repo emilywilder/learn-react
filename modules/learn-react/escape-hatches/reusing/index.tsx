@@ -10,6 +10,7 @@ import WhenToUse from "./whenToUse/App"
 import BetterPatterns from "./betterPatterns/App"
 import MoreWays from "./moreWays/App"
 import Challenge1 from "./challenge1/index"
+import Challenge2 from "./challenge2/index"
 
 export default function Home() {
     return (
@@ -72,7 +73,8 @@ const sublessons: Array<sublessonType> = [
     {
         id: 10,
         title: "Challenge 2 of 5: Make the counter delay configurable",
-        // component: Challenge2,
+        component: Challenge2,
+        usesTailwind: false,
     },
     {
         id: 11,
