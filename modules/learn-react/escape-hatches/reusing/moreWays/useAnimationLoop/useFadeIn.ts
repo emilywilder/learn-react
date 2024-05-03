@@ -19,7 +19,7 @@ export function useFadeIn(ref: MutableRefObject<any>, duration: number) {
 
 function useAnimationLoop(isRunning: boolean, drawFrame: Function) {
     const onFrame = useEffectEvent(drawFrame)
-    
+
     useEffect(() => {
         if (!isRunning) {
             return
@@ -28,13 +28,14 @@ function useAnimationLoop(isRunning: boolean, drawFrame: Function) {
         const startTime: number | null = performance.now()
         let frameId: number | null = null
 
-        function tick(now: number) {
-            const timePassed = startTime && now - startTime
+        function tick(now?: number) {
+            const timePassed =
+                startTime && now ? startTime && now - startTime : 0
             onFrame(timePassed)
             frameId = requestAnimationFrame(tick)
         }
 
-        tick(Date.now())
+        tick()
         return () => {
             frameId && cancelAnimationFrame(frameId)
         }
