@@ -11,6 +11,7 @@ import BetterPatterns from "./betterPatterns/App"
 import MoreWays from "./moreWays/App"
 import Challenge1 from "./challenge1/index"
 import Challenge2 from "./challenge2/index"
+import Challenge3 from "./challenge3/index"
 
 export default function Home() {
     return (
@@ -79,7 +80,8 @@ const sublessons: Array<sublessonType> = [
     {
         id: 11,
         title: "Challenge 3 of 5: Extract useInterval out of useCounter",
-        // component: Challenge3,
+        component: Challenge3,
+        usesTailwind: false,
     },
     {
         id: 12,
