@@ -22,11 +22,21 @@ function Welcome() {
     )
 }
 
-export default function App() {
+export default function App({ experimental = false }) {
     const [show, setShow] = useState(false)
     return (
         <>
-            <button className="btn " onClick={() => setShow(!show)}>
+            {experimental && (
+                <div className="text-red-500">
+                    This app relies on an experimental version of react and has
+                    been disabled.
+                </div>
+            )}
+            <button
+                className="btn"
+                onClick={() => setShow(!show)}
+                disabled={experimental}
+            >
                 {show ? "Remove" : "Show"}
             </button>
             {show && <Welcome />}

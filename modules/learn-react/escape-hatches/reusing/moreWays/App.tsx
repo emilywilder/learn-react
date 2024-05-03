@@ -40,7 +40,7 @@ export default function MoreWays() {
                         This example uses custom hooks to both control the fade
                         in and control the animation loop.
                     </Card.Description>
-                    <UseAnimationLoop />
+                    <UseAnimationLoop experimental={true} />
                 </Card.Body>
             </Card>
         </div>
