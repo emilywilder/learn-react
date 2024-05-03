@@ -58,7 +58,7 @@ function Welcome() {
     )
 }
 
-export default function App() {
+export default function UseEffect() {
     const [show, setShow] = useState(false)
     return (
         <>

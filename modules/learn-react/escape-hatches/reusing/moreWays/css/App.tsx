@@ -9,7 +9,7 @@ function Welcome() {
     )
 }
 
-export default function App() {
+export default function CSS() {
     const [show, setShow] = useState(false)
     return (
         <>

@@ -22,7 +22,7 @@ function Welcome() {
     )
 }
 
-export default function App() {
+export default function Class() {
     const [show, setShow] = useState(false)
     return (
         <>

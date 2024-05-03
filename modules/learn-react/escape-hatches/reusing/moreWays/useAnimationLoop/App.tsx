@@ -22,7 +22,7 @@ function Welcome() {
     )
 }
 
-export default function App({ experimental = false }) {
+export default function UseAnimation({ experimental = false }) {
     const [show, setShow] = useState(false)
     return (
         <>
