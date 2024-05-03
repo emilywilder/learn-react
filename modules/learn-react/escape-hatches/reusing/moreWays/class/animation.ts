@@ -1,9 +1,17 @@
 export class FadeInAnimation {
-    constructor(node) {
+    node: HTMLElement
+    duration: number
+    startTime: number | null
+    frameId: number | null
+
+    constructor(node: HTMLElement) {
         this.node = node
+        this.duration = 0
+        this.startTime = null
+        this.frameId = null
     }
 
-    start(duration) {
+    start(duration: number): void {
         this.duration = duration
         this.onProgress(0)
         this.startTime = performance.now()
@@ -11,7 +19,7 @@ export class FadeInAnimation {
     }
 
     onFrame() {
-        const timePassed = performance.now() - this.startTime
+        const timePassed = performance.now() - (this.startTime || 0)
         const progress = Math.min(timePassed / this.duration, 1)
         this.onProgress(progress)
         if (progress === 1) {
@@ -22,12 +30,14 @@ export class FadeInAnimation {
         }
     }
 
-    onProgress(progress) {
-        this.node.style.opacity = progress
+    onProgress(progress: number | null) {
+        if (progress) {
+            this.node.style.opacity = progress.toString()
+        }
     }
 
     stop() {
-        cancelAnimationFrame(this.frameId)
+        this.frameId && cancelAnimationFrame(this.frameId)
         this.startTime = null
         this.frameId = null
         this.duration = 0

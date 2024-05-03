@@ -3,6 +3,7 @@ import { Card } from "./Card"
 import UseEffect from "./useEffect/App"
 import UseFadeIn from "./useFadeIn/App"
 import UseAnimationLoop from "./useAnimationLoop/App"
+import Class from "./class/App"
 
 export default function MoreWays() {
     /*
@@ -14,7 +15,7 @@ export default function MoreWays() {
     */
 
     return (
-        <div>
+        <div className="flex flex-wrap">
             <Card>
                 <Card.Body>
                     <Card.Title>useEffect</Card.Title>
@@ -41,6 +42,16 @@ export default function MoreWays() {
                         in and control the animation loop.
                     </Card.Description>
                     <UseAnimationLoop experimental={true} />
+                </Card.Body>
+            </Card>
+            <Card>
+                <Card.Body>
+                    <Card.Title>Class</Card.Title>
+                    <Card.Description>
+                        This example uses a class to control the fade in
+                        animation.
+                    </Card.Description>
+                    <Class />
                 </Card.Body>
             </Card>
         </div>
