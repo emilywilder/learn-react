@@ -67,6 +67,7 @@ const sublessons: Array<sublessonType> = [
         id: 9,
         title: "Challenge 1 of 5: Extract a useCounter Hook",
         component: Challenge1,
+        usesTailwind: false,
     },
     {
         id: 10,
