@@ -12,6 +12,7 @@ import MoreWays from "./moreWays/App"
 import Challenge1 from "./challenge1/index"
 import Challenge2 from "./challenge2/index"
 import Challenge3 from "./challenge3/index"
+import Challenge4 from "./challenge4/index"
 
 export default function Home() {
     return (
@@ -86,7 +87,8 @@ const sublessons: Array<sublessonType> = [
     {
         id: 12,
         title: "Challenge 4 of 5: Fix a resetting interval",
-        // component: Challenge4,
+        component: Challenge4,
+        usesTailwind: false,
     },
     {
         id: 13,
