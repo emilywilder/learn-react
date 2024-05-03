@@ -16,7 +16,7 @@ export default function MoreWays() {
     */
 
     return (
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap m-4">
             <Card>
                 <Card.Body>
                     <Card.Title>useEffect</Card.Title>
