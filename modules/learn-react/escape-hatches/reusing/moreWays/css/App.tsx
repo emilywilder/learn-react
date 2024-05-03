@@ -12,7 +12,6 @@ export default function App() {
             <button onClick={() => setShow(!show)}>
                 {show ? "Remove" : "Show"}
             </button>
-            <hr />
             {show && <Welcome />}
         </>
     )

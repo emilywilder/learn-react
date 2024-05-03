@@ -54,6 +54,15 @@ export default function MoreWays() {
                     <Class />
                 </Card.Body>
             </Card>
+            <Card>
+                <Card.Body>
+                    <Card.Title>CSS</Card.Title>
+                    <Card.Description>
+                        This example uses CSS to control the fade in animation.
+                    </Card.Description>
+                    <Class />
+                </Card.Body>
+            </Card>
         </div>
     )
 }
