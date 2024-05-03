@@ -89,6 +89,7 @@ const sublessons: Array<sublessonType> = [
         title: "Challenge 4 of 5: Fix a resetting interval",
         component: Challenge4,
         usesTailwind: false,
+        experimental: true,
     },
     {
         id: 13,
