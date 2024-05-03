@@ -1,15 +1,19 @@
 import { useState } from "react"
-import "./welcome.css"
+import "./welcome.scss"
 
 function Welcome() {
-    return <h1 className="welcome">Welcome</h1>
+    return (
+        <h1 className="learn-react-escape-hatches-reusing-moreWays-css-welcome">
+            Welcome
+        </h1>
+    )
 }
 
 export default function App() {
     const [show, setShow] = useState(false)
     return (
         <>
-            <button onClick={() => setShow(!show)}>
+            <button className="btn" onClick={() => setShow(!show)}>
                 {show ? "Remove" : "Show"}
             </button>
             {show && <Welcome />}

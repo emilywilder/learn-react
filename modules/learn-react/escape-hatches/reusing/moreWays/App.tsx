@@ -4,6 +4,7 @@ import UseEffect from "./useEffect/App"
 import UseFadeIn from "./useFadeIn/App"
 import UseAnimationLoop from "./useAnimationLoop/App"
 import Class from "./class/App"
+import CSS from "./css/App"
 
 export default function MoreWays() {
     /*
@@ -60,7 +61,7 @@ export default function MoreWays() {
                     <Card.Description>
                         This example uses CSS to control the fade in animation.
                     </Card.Description>
-                    <Class />
+                    <CSS />
                 </Card.Body>
             </Card>
         </div>
