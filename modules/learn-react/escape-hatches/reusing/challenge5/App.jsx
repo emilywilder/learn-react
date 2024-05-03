@@ -1,8 +1,19 @@
 import { usePointerPosition } from "./usePointerPosition.js"
+import { useEffect, useState } from "react"
 
 function useDelayedValue(value, delay) {
-    // TODO: Implement this Hook
-    return value
+    /*
+        You want to return the value back from delay milliseconds ago.
+        You might need some state and an Effect to do this.
+     */
+    const [position, setPosition] = useState(value)
+
+    useEffect(() => {
+        const id = setInterval(() => setPosition(value), delay)
+        return () => clearInterval(id)
+    }, [value, delay])
+
+    return position
 }
 
 export default function Canvas() {
