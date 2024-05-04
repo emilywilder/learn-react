@@ -201,3 +201,14 @@ following hierarchy:
 │   └── 📂 sounds
 └── 📂 types     // typescript types
 ```
+
+## Showcase
+
+Some of the `sublessons` had a lot of extra work done and are the best examples of what I've acomplished.
+
+- [Chains of computations](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/need-effect)
+- [Notifying parent components about state changes](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/need-effect)
+- [Fetching data](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/need-effect)
+- [Should this code move to an event handler?](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/removing)
+- [Passing event handlers to custom Hooks](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/reusing)
+- [When to use custom Hooks](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/reusing)
