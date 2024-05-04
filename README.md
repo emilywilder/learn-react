@@ -149,53 +149,55 @@ usual layout, since I am writing fully encapsulated `apps` rather than a single 
 following hierarchy:
 
 ```
-📦 learn-react
-├── 📂 app
-├── 📂 components
+📦 learn-react       // main project
+├── 📂 app           // files for app
+├── 📂 components    // common components
 ├── 📂 modules
-├── 📂 pages
-│   ├── 📂 api
-│   ├── 📂 get-started
-│   │   └── 📂 quick-start
-│   │       ├── 📂 product-stock
-│   │       └── 📂 ttt
-│   └── 📂 learn-react
-│       ├── 📂 describe-ui
-│       │   ├── 📂 cond-rend
-│       │   ├── 📂 first-comp
-│       │   ├── 📂 import-export
-│       │   ├── 📂 jsx-curly
-│       │   ├── 📂 jsx-markup
-│       │   ├── 📂 lists
-│       │   ├── 📂 props
-│       │   └── 📂 purity
-│       ├── 📂 escape-hatches
-│       │   ├── 📂 effects
-│       │   ├── 📂 lifecycle
-│       │   ├── 📂 need-effect
-│       │   ├── 📂 refs
-│       │   ├── 📂 refs-dom
-│       │   ├── 📂 removing
-│       │   ├── 📂 reusing
-│       │   └── 📂 separating
-│       ├── 📂 interactivity
-│       │   ├── 📂 events
-│       │   ├── 📂 queueing
-│       │   ├── 📂 render
-│       │   ├── 📂 snapshot
-│       │   ├── 📂 state
-│       │   ├── 📂 update-arrays
-│       │   └── 📂 update-objects
-│       └── manage-state
-│           ├── 📂 context
-│           ├── 📂 preserve-reset
-│           ├── 📂 reacting
-│           ├── 📂 reducer
-│           ├── 📂 scaling
-│           ├── 📂 sharing-state
-│           └── 📂 state-structure
-├── 📂 public
-│   ├── 📂 images
-│   └── 📂 sounds
-└── 📂 types
+│   │   └──  // this directory mimics the pages directory structure
+│   │          and provide the source used for each sublesson
+├── 📂 pages             // index components that follows the React documentation
+│   ├── 📂 api           // apis
+│   ├── 📂 get-started
+│   │   └── 📂 quick-start
+│   │       ├── 📂 product-stock
+│   │       └── 📂 ttt
+│   └── 📂 learn-react
+│       ├── 📂 describe-ui
+│       │   ├── 📂 cond-rend
+│       │   ├── 📂 first-comp
+│       │   ├── 📂 import-export
+│       │   ├── 📂 jsx-curly
+│       │   ├── 📂 jsx-markup
+│       │   ├── 📂 lists
+│       │   ├── 📂 props
+│       │   └── 📂 purity
+│       ├── 📂 escape-hatches
+│       │   ├── 📂 effects
+│       │   ├── 📂 lifecycle
+│       │   ├── 📂 need-effect
+│       │   ├── 📂 refs
+│       │   ├── 📂 refs-dom
+│       │   ├── 📂 removing
+│       │   ├── 📂 reusing
+│       │   └── 📂 separating
+│       ├── 📂 interactivity
+│       │   ├── 📂 events
+│       │   ├── 📂 queueing
+│       │   ├── 📂 render
+│       │   ├── 📂 snapshot
+│       │   ├── 📂 state
+│       │   ├── 📂 update-arrays
+│       │   └── 📂 update-objects
+│       └── manage-state
+│           ├── 📂 context
+│           ├── 📂 preserve-reset
+│           ├── 📂 reacting
+│           ├── 📂 reducer
+│           ├── 📂 scaling
+│           ├── 📂 sharing-state
+│           └── 📂 state-structure
+├── 📂 public    // pictures and sfx
+│   ├── 📂 images
+│   └── 📂 sounds
+└── 📂 types     // typescript types
 ```
