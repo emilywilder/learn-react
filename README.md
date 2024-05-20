@@ -204,7 +204,7 @@ following hierarchy:
 
 ## Showcase
 
-Some of the `sublessons` had a lot of extra work done and are the best examples of what I've acomplished.
+Some of the `sublessons` had a lot of extra work done and are the best examples of what I've accomplished.
 
 - [Chains of computations](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/need-effect)
 - [Notifying parent components about state changes](https://learn-react-emilylockhart.vercel.app/learn-react/escape-hatches/need-effect)
