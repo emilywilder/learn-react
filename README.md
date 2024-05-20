@@ -149,14 +149,14 @@ usual layout, since I am writing fully encapsulated `apps` rather than a single 
 following hierarchy:
 
 ```
-📦 learn-react       // main project
-├── 📂 app           // files for app
-├── 📂 components    // common components
+📦 learn-react                           // main project
+├── 📂 app                               // files for app
+├── 📂 components                        // common components
 ├── 📂 modules
-│   │   └──  // this directory mimics the pages directory structure
-│   │          and provide the source used for each sublesson
-├── 📂 pages             // index components that follows the React documentation
-│   ├── 📂 api           // apis
+│   │   └── ...                          // this directory mimics the pages directory structure
+│   │                                       and provide the source used for each sublesson
+├── 📂 pages                             // index components that follows the React documentation
+│   ├── 📂 api                           // apis
 │   ├── 📂 get-started
 │   │   └── 📂 quick-start
 │   │       ├── 📂 product-stock
@@ -196,10 +196,10 @@ following hierarchy:
 │           ├── 📂 scaling
 │           ├── 📂 sharing-state
 │           └── 📂 state-structure
-├── 📂 public    // pictures and sfx
+├── 📂 public                            // pictures and sfx
 │   ├── 📂 images
 │   └── 📂 sounds
-└── 📂 types     // typescript types
+└── 📂 types                             // typescript types
 ```
 
 ## Showcase
